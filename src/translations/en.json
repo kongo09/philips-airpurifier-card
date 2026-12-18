@@ -82,9 +82,6 @@
   "editor.role.water_level": "Water level",
   "editor.role.water_tank": "Water tank",
   "editor.role.preferred_index": "Preferred index",
-  "editor.role.fan": "Fan",
-  "editor.role.humidifier": "Humidifier",
-  "editor.role.climate": "Heater",
   "debug.copy": "Copy",
   "debug.copied": "Copied"
 }

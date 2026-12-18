@@ -1,6 +1,6 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 to 4 done.
+Status: agreed on 2026-12-18; phases 1 to 5 done.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -430,6 +430,25 @@ Decisions taken in this phase, beyond or against the plan:
 - German follows Home Assistant's German and the integration's German strings.
 
 Done when: card and editor show no hard-coded string in either language.
+
+**Done on 2026-12-18.** 216 tests; coverage unchanged.
+
+- `src/translations/de.json` with all 85 keys. Sensor and role names follow the
+  integration's German (`Allergene (IAI)`, `Vorfilter`, `Aktivkohle-Filter`,
+  `Befeuchtungselement`, `Bevorzugter Index`); the levels follow Philips' German manuals
+  (Gut, Mäßig, Schlecht, Sehr schlecht); the editor addresses the user with "du", as Home
+  Assistant's German does.
+- `scripts/check-translations.mjs` runs at the end of `npm run lint`. Its five failures
+  (missing key, key too many, empty text, lost placeholder, badly named file) are tests in
+  `test/localize.test.ts`, run on a temporary folder.
+- **Checked in the test Home Assistant in German:** the dashboard, the card's accessible
+  labels ("Ein, Luftqualität Mäßig", "jetzt fällig") and every section of the editor. Numbers
+  and units come from Home Assistant ("24,0 °C", "46 %"). Entity names stay in the
+  language of the Home Assistant server, which is English in the test instance; that is
+  Home Assistant's behaviour, not the card's.
+- A search of `src` for visible text outside the translation files finds only the
+  diagnostics block, which stays English on purpose.
+- Three unused keys for the main entities' roles were removed.
 
 ### Phase 6: Tests to Gold
 

@@ -14,7 +14,7 @@
     "build": "node scripts/guard.mjs && vite build",
     "dev": "node scripts/guard.mjs && node scripts/dev.mjs",
     "typecheck": "node scripts/guard.mjs && tsc --noEmit",
-    "lint": "node scripts/guard.mjs && eslint . && prettier --check .",
+    "lint": "node scripts/guard.mjs && eslint . && prettier --check . && node scripts/check-translations.mjs",
     "format": "node scripts/guard.mjs && prettier --write .",
     "test": "node scripts/guard.mjs && vitest run",
     "test:watch": "node scripts/guard.mjs && vitest",
