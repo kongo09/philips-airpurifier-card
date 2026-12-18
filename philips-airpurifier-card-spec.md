@@ -109,7 +109,8 @@ The three templates, shared by the owner on 2026-12-18:
 - `ac_state` only defines variables (`is_on`, `has_iai`, `has_days_pre` and so on) and none
   of them is used by the cards. They read attributes of an older version of the integration
   (`filter_pre_remaining_raw`, a preferred index of `"PM2.5"`). So the current card looks
-  the same whether the purifier is on or off; the grey ring when off (3.2) is new.
+  the same whether the purifier is on or off. The new card does the same for a purifier
+  (3.2).
 - Sizes, in percent of the card's width (`cqw`), each with a pixel cap that is reached at a
   card width of 360 px:
 
@@ -142,9 +143,14 @@ name is optional (`show_name`).
 | ------------------------------------------- | ------------------------------------------------------- |
 | On, air quality known                       | Colour of the level (3.3), with glow                    |
 | On, no air quality sensor (heater, fan, HU) | Colour of the function (3.6), with glow                 |
-| Off                                         | Grey, no glow; readings stay as long as they are reported |
+| Off, air quality known                      | Colour of the level, with glow: the device still measures |
+| Off, no air quality                         | Grey, no glow; readings stay as long as they are reported |
 | Unavailable or unknown                      | Very low contrast, no glow, the word "Unavailable", no readings |
 | Entity missing                              | Home Assistant's error card look, with the entity ID    |
+
+A purifier that is off keeps its air quality colour (owner's decision, 2026-12-18, after
+seeing the grey ring on the dashboard): the device keeps measuring, and the old cards kept
+the colour as well.
 
 Default colours, all replaceable through CSS variables: good `#0000ff`, fair `#6666ff`,
 poor `#ff00ff`, very poor `#ff0000`.
