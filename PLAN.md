@@ -1,7 +1,7 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 to 7 done (phases 6 and 7 without their first runs
-on GitHub); phase 8 prepared, its GitHub steps wait for the owner.
+Status: agreed on 2026-12-18; phases 1 to 7 done; 0.1.0 released on 2026-12-18; phase 8
+waits for the Marketplace test and the catalog submission.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -545,8 +545,21 @@ functions and lines.
 Done when: acceptance criterion 9 passes and the card installs from a link on a clean Home
 Assistant.
 
-**Prepared on 2026-12-18; everything that happens on GitHub waits for the owner** (open
-points).
+**Released on 2026-12-18 as 0.1.0; the install through the Marketplace link, the catalog
+submission and the line in the integration's README are still open** (open points).
+
+- On GitHub, at the owner's request: the repository was pushed; the description, the
+  homepage (the live demo), nine topics and private vulnerability reporting were set; the
+  version went to 0.1.0 and the release `v0.1.0` was published with the notes from
+  `CHANGELOG.md`. The release workflow attached `philips-airpurifier-card.js`, and the
+  validation that runs after it passed all eight checks without an ignored one. CI passed
+  on every push. The Pages workflow published the demo, and the demo probe passed against
+  the published page.
+- The first validation run, before the release, failed with "Repository structure is not
+  compliant", and the first Pages run failed until Pages was switched on; both as
+  expected.
+
+Prepared before that:
 
 - In the repository: `hacs.json`, `.github/workflows/validate.yml` (HACS action, category
   `plugin`, on branch pushes, pull requests, nightly and after the release workflow, no
@@ -612,6 +625,6 @@ None block phase 1.
 | Whether `preferred_index` is reported by every model with more than one index | Phase 2, from status data |
 | Which PM2.5 scale the owner's devices use: compare the device's light with the card at PM2.5 between 13 and 35 | Phase 9 |
 | ~~Whether the public demo can show `pap:` icons~~ Settled on 2026-12-18: the demo page registers them from the integration's repository | Done |
-| The GitHub repository `kongo09/philips-airpurifier-card` does not exist yet; the owner creates it and decides when to push. CI's first run on the main branch closes phase 6; the first run of the Pages workflow closes phase 7, after the owner chooses "GitHub Actions" under Settings > Pages | Before phase 8 |
-| Owner's steps for phase 8: description and topics on GitHub, private vulnerability reporting on, version 0.1.0 in `package.json` and the first release, a passing validation run, the install through the Marketplace link on a clean Home Assistant, the catalog submission, a line in the integration's README | Phase 8 |
+| ~~The GitHub repository~~ Created by the owner and pushed on 2026-12-18; CI and the Pages workflow passed, which closes phases 6 and 7 | Done |
+| Left of phase 8: the install through the Marketplace link on a clean Home Assistant, the catalog submission from the `kongo09` account (section 3), a line in the integration's README | Phase 8 |
 | The integration's `hacs.json` says 2024.8.0, but it needs Home Assistant 2025.2 (see phase 8) | The integration's owner |
