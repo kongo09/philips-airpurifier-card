@@ -4,7 +4,7 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
-## Unreleased
+## 0.1.2
 
 - Changed: a purifier that is switched off keeps the colour of the air quality on its
   ring, with the glow, because it keeps measuring. Until now the ring turned grey. A
