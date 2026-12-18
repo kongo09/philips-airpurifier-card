@@ -212,12 +212,12 @@ NanoProtect filter, NanoProtect pre-filter, water level, wick.
 ### 3.6 Devices without air quality sensors
 
 "Every device of the integration" is in scope for version 1. No reference screenshots exist
-for these, so the design below is a proposal to confirm on the preview page in phase 3.
+for these; the owner confirmed the design below on the preview page on 2026-12-18.
 
 | Device                 | Main entity  | Ring when on                                      | Primary reading     |
 | ---------------------- | ------------ | ------------------------------------------------- | ------------------- |
-| Heater (CX3120, CX5120)| `climate`, with its `fan` | Warm colour while heating, neutral while idle or fan only | Current temperature |
-| Humidifier (HU models) | `humidifier` | Neutral; blue-green while humidifying             | Current humidity    |
+| Heater (CX3120, CX5120)| `climate`, with its `fan` | Warm colour (`#ff6f22`) while heating, neutral while idle or fan only | Current temperature |
+| Humidifier (HU models) | `humidifier` | Neutral; blue-green (`#26c6da`) while humidifying | Current humidity    |
 | Fan (CX3550, AMF without sensors) | `fan` | Neutral (theme's primary colour)             | Speed in percent    |
 
 A fan or heater that does have PM2.5 or gas sensors (AMF765, AMF870) is treated as a
@@ -292,14 +292,18 @@ entities (`getEntitySuggestion`).
 
 ## 6. Layout and theming
 
-- Works in sections views: `getGridOptions()` (default 6 columns × 6 rows, minimum 3 × 3)
-  and `getCardSize()`.
+- Works in sections views: `getGridOptions()` (default 12 columns × 6 rows, a full
+  section; minimum 3 × 3) and `getCardSize()`. The default is to be tried in practice by
+  the owner.
 - The ring scales with the card and keeps a 1:1 aspect ratio; icons and text scale with the
-  ring (container queries, with a fixed-size fallback for masonry views).
+  ring at every size, also above 360 px (owner's decision, 2026-12-18) (container queries,
+  with a fixed-size fallback for masonry views). Row text stays at 9 px or more where a row
+  has room for it; a ring under 150 px shows the first two rows only.
 - Light and dark themes. The glow is made for dark themes; in a light theme it is weaker so
   the ring stays crisp.
 - CSS variables: `--pap-ring-good`, `--pap-ring-fair`, `--pap-ring-poor`,
-  `--pap-ring-very-poor`, `--pap-ring-neutral`, `--pap-ring-off`, `--pap-ring-glow`,
+  `--pap-ring-very-poor`, `--pap-ring-neutral`, `--pap-ring-heating`,
+  `--pap-ring-humidifying`, `--pap-ring-off`, `--pap-ring-glow`,
   `--pap-ok-color`, `--pap-warning-color`, `--pap-alert-color`, each with a theme fallback.
 - `prefers-reduced-motion`: no blinking.
 

@@ -1,7 +1,6 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 to 3 done, phase 3 waiting for the owner's look at
-the heater, humidifier and fan designs.
+Status: agreed on 2026-12-18; phases 1 to 3 done.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -301,8 +300,8 @@ devices in a dark theme, every other state renders in both themes, acceptance cr
 passes in the test Home Assistant, and the owner has
 confirmed or corrected the proposals for heater, humidifier and fan (spec 3.6).
 
-**Done on 2026-12-18, except the owner's confirmation of spec 3.6** (asked for with this
-commit). 140 tests; coverage 99.7 % statements, 97.2 % branches, 100 % functions and
+**Done on 2026-12-18.** The owner confirmed the heater, humidifier and fan designs and
+the scaling of large cards on the preview page the same day. 140 tests; coverage 99.7 % statements, 97.2 % branches, 100 % functions and
 lines.
 
 - **Element:** `src/philips-airpurifier-card.ts` renders the view object from phase 2;
@@ -341,15 +340,16 @@ Decisions taken in this phase, beyond or against the spec:
 - **Default size 12 columns × 6 rows** instead of spec 6's 6 × 6. At 6 columns a sections
   view with four sections gives the card about 150 px, where the rows become hard to read.
   Twelve columns is a full section, like the reference dashboard. The minimum stays 3 × 3.
-  To raise: spec 6 says 6 × 6.
+  Accepted by the owner, to be tried in practice; spec 6 updated.
 - **Two more CSS variables**, `--pap-ring-heating` (`#ff6f22`) and
   `--pap-ring-humidifying` (`#26c6da`), for spec 3.6's warm and blue-green rings. Spec 6
-  lists the others only. To raise with the spec 3.6 confirmation.
+  lists the others only. Accepted with spec 3.6; spec 6 updated.
 - **Fan ring** in the theme's primary colour, as spec 3.6 says; with Home Assistant's
   default theme that is light blue.
 - **Small cards:** row text never goes below 9 px where there is room, but never above the
   row pitch; in a ring under 150 px (a 3 × 3 cell) only the first two rows are shown, the
-  others are one tap away in the dialog.
+  others are one tap away in the dialog. The owner finds 120 px tiny and barely readable;
+  to be judged in practice (open points).
 - **Light theme:** the glow shrinks to a third (`--pap-ring-glow` 0.8 % of the card
   width), set when Home Assistant reports `themes.darkMode` false.
 - **An alert icon** carries a small dot besides its colour and blinking (spec 3.5, not by
@@ -452,8 +452,9 @@ None block phase 1.
 | ~~The templates `ac_state`, `ac_readings` and `ac_notifications`~~ Received on 2026-12-18 and recorded in spec 2.3: `ac_state` has no visible effect, the other two give the sizes | Done |
 | ~~Value range of the `gas` and TVOC sensors~~ Settled on 2026-12-18 from the dumps: both are the gas level 1 to 4, a device has one of them, and both count towards the ring (spec 2.1, 3.3) | Done |
 | Defaults for filters that report percent: 10 % warning and 5 % alert are a proposal | Phase 2 |
-| Size above 360 px card width: the old templates cap icons and text there, so in a large card the ring grows and its content does not. Keep the caps, or let everything scale with the ring as spec 6 says? | Phase 3, on the preview page |
-| Design for heater, humidifier and fan (spec 3.6) | Phase 3, on the preview page |
+| ~~Size above 360 px card width~~ Settled on 2026-12-18: everything scales with the ring, no caps (spec 6) | Done |
+| ~~Design for heater, humidifier and fan (spec 3.6)~~ Confirmed by the owner on 2026-12-18 | Done |
+| Default size 12 × 6 and the two-row layout of a 3 × 3 cell: accepted, to be tried on the owner's dashboard | Phase 9 |
 | Whether `preferred_index` is reported by every model with more than one index | Phase 2, from status data |
 | Which PM2.5 scale the owner's devices use: compare the device's light with the card at PM2.5 between 13 and 35 | Phase 9 |
 | Whether the public demo can show `pap:` icons | Phase 7 |
