@@ -1,6 +1,6 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 to 5 done.
+Status: agreed on 2026-12-18; phases 1 to 6 done (phase 6 without its first run on GitHub).
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -459,6 +459,21 @@ Done when: card and editor show no hard-coded string in either language.
 
 Done when: the check fails below the gate and passes on the main branch.
 
+**Done on 2026-12-18, except the run on GitHub**, which waits for the repository (open
+points). 216 tests in 11 files; coverage 99.7 % statements, 97.2 % branches, 100 %
+functions and lines.
+
+- Component tests: the card (`test/card.test.ts`: rendering, states, icons, taps,
+  keyboard, updates, picker entry, diagnostics), the editor element, the form module, the
+  diagnostics text and the translations.
+- `.github/workflows/ci.yml`: on every push and pull request, Node 22, `npm ci`,
+  `npm run check` with `GUIDE_ALLOW_HOST=1`.
+- **Checked like CI would:** a fresh `node:22` container cloned the committed repository,
+  ran `npm ci` and `npm run check`: all passed, which also shows that nothing depends on
+  files outside the repository. In the same setup with the editor's two test files
+  removed, `npm run coverage` stopped with exit code 1 and "Coverage for lines (76.72%)
+  does not meet global threshold (95%)".
+
 ### Phase 7: Documentation
 
 - README: what the card shows, the requirement (the integration), installation, every
@@ -527,3 +542,4 @@ None block phase 1.
 | Whether `preferred_index` is reported by every model with more than one index | Phase 2, from status data |
 | Which PM2.5 scale the owner's devices use: compare the device's light with the card at PM2.5 between 13 and 35 | Phase 9 |
 | Whether the public demo can show `pap:` icons | Phase 7 |
+| The GitHub repository `kongo09/philips-airpurifier-card` does not exist yet; the owner creates it and decides when to push. CI's first run on the main branch closes phase 6 | Before phase 8 |
