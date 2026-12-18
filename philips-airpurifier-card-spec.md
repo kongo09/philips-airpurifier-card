@@ -206,8 +206,10 @@ NanoProtect filter, NanoProtect pre-filter, water level, wick.
   `water_alert`).
 - Each icon can be hidden (`hide`), and the whole row with `show_maintenance: false`.
 - Colour is not the only signal: warning and alert icons get a tooltip and an accessible
-  label with the sensor's name and value, and an alert adds a small mark on the icon.
-- With `prefers-reduced-motion` the alert does not blink.
+  label with the sensor's name and value, and an alert blinks.
+- With `prefers-reduced-motion` the alert does not blink and carries a small mark on the
+  icon instead. Only one of the two at a time (owner's decision, 2026-12-18): a mark next
+  to a blinking icon stood alone while the icon faded.
 
 ### 3.6 Devices without air quality sensors
 
