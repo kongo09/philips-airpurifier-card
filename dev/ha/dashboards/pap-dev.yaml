@@ -1,0 +1,104 @@
+title: Air purifier card
+# One card per simulated device (dev/status). Entity IDs are the ones the
+# integration gives on a fresh "npm run ha:onboard".
+views:
+  - title: Devices
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: AC2729 purifier-humidifier (owner's device)
+          - type: custom:philips-airpurifier-card
+            entity: fan.bedroom
+      - type: grid
+        cards:
+          - type: heading
+            heading: AC0850 simple purifier (owner's device)
+          - type: custom:philips-airpurifier-card
+            entity: fan.study
+      - type: grid
+        cards:
+          - type: heading
+            heading: AC2889 purifier (owner's device)
+          - type: custom:philips-airpurifier-card
+            entity: fan.living_room
+      - type: grid
+        cards:
+          - type: heading
+            heading: AC3858 purifier with gas (tvoc)
+          - type: custom:philips-airpurifier-card
+            entity: fan.kitchen
+      - type: grid
+        cards:
+          - type: heading
+            heading: AC3420 purifier-humidifier, newer protocol
+          - type: custom:philips-airpurifier-card
+            entity: fan.nursery
+      - type: grid
+        cards:
+          - type: heading
+            heading: AMF870 fan and heater with gas
+          - type: custom:philips-airpurifier-card
+            entity: fan.office
+      - type: grid
+        cards:
+          - type: heading
+            heading: CX5120 heater
+          - type: custom:philips-airpurifier-card
+            entity: climate.workshop
+      - type: grid
+        cards:
+          - type: heading
+            heading: CX3550 fan
+          - type: custom:philips-airpurifier-card
+            entity: fan.hallway
+      - type: grid
+        cards:
+          - type: heading
+            heading: HU1509 humidifier
+          - type: custom:philips-airpurifier-card
+            entity: humidifier.guestroom
+  - title: Simulate
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom (AC2729)
+          - type: button
+            name: PM2.5 80
+            icon: mdi:smoke
+            tap_action:
+              action: perform-action
+              perform_action: pap_sim.set
+              data: { device: ac2729, values: { pm25: 80, iaql: 8 } }
+          - type: button
+            name: Water refilled
+            icon: mdi:water
+            tap_action:
+              action: perform-action
+              perform_action: pap_sim.set
+              data: { device: ac2729, values: { wl: 100, err: 0 } }
+          - type: button
+            name: Power off
+            icon: mdi:power
+            tap_action:
+              action: perform-action
+              perform_action: pap_sim.set
+              data: { device: ac2729, values: { pwr: "0" } }
+          - type: button
+            name: Offline
+            icon: mdi:wifi-off
+            tap_action:
+              action: perform-action
+              perform_action: pap_sim.set
+              data: { device: ac2729, offline: true }
+          - type: button
+            name: Reset
+            icon: mdi:restore
+            tap_action:
+              action: perform-action
+              perform_action: pap_sim.reset
+              data: { device: ac2729 }

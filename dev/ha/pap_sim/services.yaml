@@ -1,0 +1,21 @@
+set:
+  fields:
+    device:
+      required: true
+      example: ac2729
+      selector:
+        text:
+    values:
+      example: '{"pm25": 40, "iaql": 7}'
+      selector:
+        object:
+    offline:
+      selector:
+        boolean:
+reset:
+  fields:
+    device:
+      required: true
+      example: ac2729
+      selector:
+        text:

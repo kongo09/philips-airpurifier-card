@@ -1,0 +1,39 @@
+# Home Assistant configuration for the dev container. Test instance only.
+
+homeassistant:
+  name: Air purifier card dev
+  auth_providers:
+    # Skips the login screen from the host and from the dev container.
+    - type: trusted_networks
+      trusted_networks:
+        - 127.0.0.1
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+      allow_bypass_login: true
+    - type: homeassistant
+
+http:
+frontend:
+  # Loads the built card on every page. No dashboard resource needed.
+  extra_module_url:
+    - /local/philips-airpurifier-card.js
+config:
+websocket_api:
+
+lovelace:
+  dashboards:
+    pap-dev:
+      mode: yaml
+      title: Air purifier card
+      icon: mdi:air-purifier
+      show_in_sidebar: true
+      filename: dashboards/pap-dev.yaml
+
+logger:
+  default: warning
+
+# Devices: the real philips_airpurifier_coap integration (downloaded by
+# "npm run ha:onboard", not kept in the repository), one config entry per file
+# in dev/status. Its client library is replaced by a stand-in that reads those
+# files (dev/ha/image). pap_sim.set and pap_sim.reset change them.
+pap_sim:

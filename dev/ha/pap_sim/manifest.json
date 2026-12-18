@@ -1,0 +1,10 @@
+{
+  "domain": "pap_sim",
+  "name": "Philips purifier simulation (test only)",
+  "codeowners": [],
+  "dependencies": [],
+  "documentation": "https://github.com/kongo09/philips-airpurifier-card",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,361 @@
+# Implementation plan: philips-airpurifier-card
+
+Status: agreed on 2026-12-18; phase 1 done.
+Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
+Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
+`custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
+Philips" line.
+
+Sources:
+
+- Frontend docs: <https://contributors.home-assistant.io/frontend/> (custom cards)
+- Card editor and picker: <https://contributors.home-assistant.io/frontend/custom-ui/card-editor/>
+- Marketplace packaging: <https://contributors.home-assistant.io/marketplace/guides/dashboard/>
+- Catalog and releases: <https://contributors.home-assistant.io/marketplace/guides/catalog/>,
+  <https://contributors.home-assistant.io/marketplace/guides/releases/>
+- Quality scale: <https://www.home-assistant.io/docs/quality_scale/> and the rule list at
+  <https://contributors.home-assistant.io/core/quality-scale/rules/>
+- Integration source: <https://github.com/kongo09/philips-airpurifier-coap> (0.25.0)
+- Philips user manuals for the colour of the air quality light (spec 2.2)
+
+The Home Assistant pages were not read again for this draft; section 3 states what is
+known from them. Phase 1 reads them again, because the Marketplace rules are young and may
+have changed.
+
+## 1. Decisions taken with the owner (2026-12-18)
+
+| Question                  | Decision                                                                 |
+| ------------------------- | ------------------------------------------------------------------------ |
+| Repository                | `kongo09/philips-airpurifier-card`.                                      |
+| Interaction               | Version 1: a tap on a sensor (reading or maintenance icon) opens that sensor's details dialog; a tap on the ring opens the dialog of the main entity. Nothing else; further gestures come later, option names are reserved. |
+| Ring colour               | Philips' real rule per index. Found: the light is the worst level of PM2.5, IAI and gas, and the PM2.5 thresholds differ by market (spec 2.2). |
+| Maintenance icons         | Always all the device has, in green, orange, blinking red; thresholds in the editor, separate for filters that report hours and percent. |
+| Icons                     | The `pap:` icons of the integration at runtime; none bundled. The card draws the ring. |
+| Small readings            | Found automatically; each can be hidden, extra sensors can be added.     |
+| Off and unavailable       | Off: grey ring without glow, values stay. Unavailable: low contrast and the word. |
+| Test entities             | The real integration in the test Home Assistant, fed with status data.   |
+| Devices                   | Every device of the integration: purifiers, purifier-humidifiers, heaters, fans, humidifiers. |
+
+## 2. What "Gold" means for a card
+
+A card cannot formally earn Gold. The quality scale grades Python integrations in core
+(`manifest.json`, `quality_scale.yaml`, checked by hassfest). Marketplace content is
+always in the "Custom" tier, and dashboard plugins have no tier at all.
+
+Gold is therefore a self-imposed bar: each rule is either translated to its card
+equivalent or marked not applicable. The table is published in the README.
+
+| Quality scale theme        | Card equivalent                                                        |
+| -------------------------- | ---------------------------------------------------------------------- |
+| UI setup, reconfigure      | The visual editor covers every option; YAML is never required          |
+| Discovery                  | Sensors found through the device by translation key; card suggested for the integration's entities |
+| Translations               | `en` and `de` locale files with a lint; names, states and units from Home Assistant; open for community languages |
+| Unavailable, no log spam   | Clean rendering of off, unavailable, unknown, missing; one console warning at most, not one per update |
+| Repairs, stale devices     | Error card for a removed or renamed entity; a hint when the integration or its icons are missing; config migration if an option is ever renamed |
+| Diagnostics                | `debug` option with a copyable block: versions, found entities, levels, no private data; version banner in the console |
+| Test coverage              | 95 % gate on statements, branches, functions and lines                 |
+| Docs for non-technical users | README: devices, every option, examples, limits, troubleshooting, install, removal |
+| Owner                      | CODEOWNERS, issue forms, changelog, security policy                    |
+| Not applicable             | Config entries, polling, reauthentication, firmware updates, entity creation, brands repository |
+
+## 3. Known facts and rules for the build
+
+Established in earlier card work by the owner and valid here. Each is something that cost
+time to find out; none needs to be found out again.
+
+### Home Assistant frontend
+
+- **Editor.** `getConfigForm()` is the documented way: the card returns a schema and Home
+  Assistant renders the form. But that form is fixed when the editor opens and gets
+  neither the config nor `hass`. A form that depends on the chosen device (here: which
+  rows and icons the device has) needs `getConfigElement()` with an own thin editor element
+  that shows the schema with Home Assistant's `ha-form`. The element then has to do itself
+  what the built-in form editor does: fall back to Home Assistant's labels for standard
+  fields, refuse a damaging config (`assertConfig`, which sends the user to the YAML
+  editor), and make sure `ha-form` is loaded (load another card's editor first).
+- **Switches and defaults.** The form shows an option that was never set as "off". For an
+  option whose default is "on", write it out in the config of a card created in the UI and
+  state the default in the helper text for hand-written YAML.
+- **Language of the editor.** Where no `hass` is at hand, read the language from Home
+  Assistant's root element, then from the document.
+- **Card picker.** `window.customCards` entry with `preview: true`, `documentationURL` and
+  `getEntitySuggestion` (exists since Home Assistant 2026.6; older versions ignore it).
+  The stub config must work in any home, so an empty `entity` has to render cleanly.
+- **Updates.** Re-render only when one of the card's own entities changes (`shouldUpdate`
+  on `hass`). This works on every version; the `states` context does not.
+- **State texts arrive late.** Home Assistant's translations can load after the first
+  render; the card must render again when they arrive.
+- **Sizing.** Sections and panel views give the card a size, and container queries scale
+  the content. Masonry views do not, so the card needs a fixed fallback size there.
+- **Do not reach into Home Assistant's internals** (nested shadow roots of its form
+  fields). Where a layout problem can only be solved that way, change the layout.
+- **Caching.** Home Assistant serves `/local/` with a 31-day cache. In the test instance
+  reload without the cache after a build. Marketplace installs carry the version in the
+  URL.
+- **Live demo.** Home Assistant's embed elements (`demo.home-assistant.io/embed.js`) can
+  show a real card on a static page. Dialogs such as more-info do nothing there.
+
+### Marketplace and releases
+
+- Home Assistant blocks the HACS integration from 2026.11 on; the Marketplace replaces it.
+  The README mentions HACS only for older versions.
+- Repository name equal to the file name (`philips-airpurifier-card.js`), so `filename` in
+  `hacs.json` is optional. One JS file as a release asset; no ZIP.
+- A tag alone is not a release: publish a GitHub release with notes. Users read the notes
+  in the update dialog.
+- The HACS validation action (category `plugin`) runs eight checks: topics, licence,
+  information, issues, archived, description, images, hacsjson. It fails with "Repository
+  structure is not compliant" until the first release exists, because the built file is
+  not in the repository.
+- README: at least one image (checked); link images by their absolute
+  `raw.githubusercontent.com` address; wrap the installation section in
+  `<!-- ha-marketplace:exclude-start -->` and `exclude-end` so it does not show under the
+  Marketplace's own install button; install badge as a My link of the form
+  `marketplace_repository` (owner, repository, `category=plugin`).
+- The Marketplace shows a generic symbol for dashboard plugins; brand images exist for
+  integrations only.
+- Catalog submission, after the first release: fork `hacs/default`, branch from `master`,
+  add `kongo09/philips-airpurifier-card` to the `plugin` file in alphabetical order, open
+  the pull request from the `kongo09` account (the owner must submit, not an
+  organisation), fill in the template completely with links to the latest release and to
+  a passing validation run without `ignore`, do not request reviewers. Expect a wait of
+  months; until then the card installs from the link.
+- Never delete a repository that is in the catalog; archive it or request removal.
+
+### Development setup
+
+- Every npm script runs inside the dev container. `scripts/guard.mjs` refuses to start
+  without `/.dockerenv`; `GUIDE_ALLOW_HOST=1` overrides, and is meant for CI only.
+- File change events do not cross the Windows-to-container mount. A watch mode never
+  fires; rebuilding and the preview server must poll.
+- The test Home Assistant listens on 127.0.0.1 only, with a known test user.
+- Third-party code (the integration) is downloaded at a pinned commit into a Docker volume
+  by the onboarding script. It is never copied into the repository.
+- Unit tests do not show that the card works in Home Assistant. Rendering, discovery and
+  the editor are also tried in the test Home Assistant with a real browser (Playwright in
+  the dev container, not a project dependency), and the report says what was tried and
+  what was not.
+- Test data uses invented names and IDs. No real device ID, address or entity list from
+  somebody's home enters the repository.
+- Prettier does not touch `*.md`: wrap prose by hand at about 92 characters.
+
+## 4. Phases
+
+Each phase ends with a check that must pass before the next one starts.
+
+### Phase 1: Scaffold and test setup
+
+- Project frame: `package.json` (scripts `build`, `dev`, `typecheck`, `lint`, `format`,
+  `test`, `coverage`, `check`, `demo`, `ha:onboard`, each behind the guard),
+  `tsconfig.json` (strict), `vite.config.ts` (library build to one file, Vitest with
+  happy-dom and coverage thresholds), `eslint.config.js` (strict type-checked, Lit plugin),
+  Prettier config, `.gitignore`, `.gitattributes`, `scripts/guard.mjs`, `scripts/dev.mjs`
+  (polls `src` and rebuilds).
+- `.devcontainer` with a compose file: `dev` (Node 22, project at `/workspace`) and
+  `homeassistant` (loads the built card from `/local/`, dashboard in YAML mode with one
+  card per test device).
+- `npm run ha:onboard`: creates the test user, downloads the integration at a pinned commit
+  into the `custom_components` volume, and sets up one config entry per test device.
+- **Feeding status data.** A dev-only component in `dev/` replaces the integration's CoAP
+  client inside the test Home Assistant with one that serves status documents from files
+  and writes control commands back into them. No network device, no CoAP encryption. A
+  `pap_sim.set` action changes values from the test dashboard (index values, filter hours,
+  water level, power, preferred index, availability). How the client is replaced, and
+  whether config entries can be created through the config flow or must be written to
+  storage, is found out in this phase by reading `coordinator.py` and `config_flow.py`.
+- **Status documents.** Nine real status dumps are in `dev/status/`, with invented names
+  and IDs (done on 2026-12-18). Three were read from the owner's devices with `aioairctrl`
+  0.3.1: `ac2729.json` (purifier-humidifier, filters in hours, all at 0, water empty,
+  prefers PM2.5), `ac2889.json` (purifier, filters in hours, prefers IAI) and
+  `ac0850.json` (simple purifier, filter with a total, so in percent). Six come from the
+  integration's issue tracker: `ac3858.json` (purifier with gas as `tvoc`, at level 4,
+  issue 66), `ac3420.json` (purifier-humidifier, newer protocol, 201), `amf870.json` (fan
+  and heater with gas as `D03122`, 251), `cx5120.json` (heater, 95), `cx3550.json` (fan,
+  137) and `hu1509.json` (humidifier only, 200).
+- The tracker holds dumps of 45 models in all. More can be taken the same way: download
+  the issues and comments through the GitHub API, take the largest JSON object per model
+  ID, replace the name, `DeviceId` and `ProductId`. A dump from the tracker is what a user
+  posted, sometimes from a device with a fault; check it against the integration's key
+  lists before relying on it.
+- `AGENTS.md` for coding agents and contributors: what the card is, where everything
+  runs, the layout, the rules for a change (section 3 and spec 7), texts and translations,
+  test data and privacy, commits and releases.
+
+Done when: an empty card builds and loads in the test Home Assistant, the nine test
+devices show their entities there with `pap:` icons, and `pap_sim.set` changes a value.
+
+**Done on 2026-12-18.** How to use it:
+
+- Start: `docker compose -f .devcontainer/docker-compose.yml up -d --build`, or "Reopen in
+  Container" in VS Code. Containers `philips-airpurifier-card-dev-1` (Node) and
+  `philips-airpurifier-card-homeassistant-1`. Ports differ from the defaults so the
+  project can run next to another one: Home Assistant <http://127.0.0.1:8124/pap-dev/0>,
+  preview page on 5174.
+- Inside the dev container: `npm run check`, `npm run dev`, `npm run ha:onboard` (once per
+  fresh Home Assistant volume; needs network access to GitHub and PyPI), `npm run sim`.
+- **How the integration is fed.** Home Assistant puts its config folder on the import path
+  only for a moment, so a stand-in module there would not replace the library. Instead the
+  test image (`dev/ha/image`) installs a stand-in package under the name and version the
+  integration requires, `aioairctrl` 0.3.1. Home Assistant considers the requirement met
+  and never fetches the real library; the integration runs unchanged. The stand-in reads
+  `/pap-sim/<host>.json` and pushes a changed file to the integration within half a
+  second, like CoAP observe; commands from Home Assistant are written into the file. The
+  onboarding adds every device through the integration's own config flow with the file
+  name as host. `pap_sim` (`dev/ha/pap_sim`) offers `pap_sim.set` and `pap_sim.reset`;
+  `npm run sim` calls them.
+- **Unavailable.** The integration marks an entity unavailable only when it cannot reach
+  the device while its entry is set up; afterwards it keeps the last status even when the
+  device goes silent. The simulation does the same: `--offline` makes the client fail and
+  reloads the entry.
+- **Checked:** all nine devices were added through the config flow and show their
+  entities; `sim` changed PM2.5 and IAI within two seconds, made the AC2889 unavailable
+  and available again, and reset the AC2729. In a headless browser (Playwright in the dev
+  container under `/tmp/pw`, not part of the project) the dashboard shows nine
+  placeholder cards, the `pap:` icon set answers for `pap:iai`, and the console has no
+  error or warning. `npm run check`: 8 tests, 100 % coverage.
+- The integration looks up a MAC address for each host and logged an error with a five
+  second wait for each simulated host name. The compose file maps the names to loopback,
+  for which the integration accepts having no MAC.
+
+Found in the test Home Assistant, corrected in spec 2.1: the gas sensor's translation key
+is `gas_level`, not `gas`; the NanoProtect pre-filter uses the key `pre_filter`, in percent;
+the AC3420 and HU1509 report water only through the binary `water_tank` sensor.
+
+### Phase 2: Core logic, no UI
+
+Pure modules with table-driven tests:
+
+- `discovery.ts`: from the main entity to its device, then the roles by platform and
+  translation key (spec 2.1); device kind (purifier, heater, humidifier, fan); `entities`
+  overrides from the config.
+- `level.ts`: level 1 to 4 per index, PM2.5 scales, `ring_source`, worst level (spec 3.3).
+- `readings.ts`: primary reading and the ordered secondary rows, `hide`, extra rows
+  (spec 3.4).
+- `maintenance.ts`: state of each icon from value, unit and thresholds (spec 3.5).
+- `model.ts`: glue from `hass` to one view object that the element renders.
+
+Done when: acceptance criteria 2, 3 and 4 pass as unit tests, and the view object printed
+by a placeholder card is right for all nine test devices.
+
+### Phase 3: Card
+
+- Ring in SVG with glow, scaling by container queries, the three zones inside the ring,
+  theme variables, light and dark, reduced motion.
+- `getGridOptions()`, `getCardSize()`; off, unavailable and error rendering; icon fallback
+  when `pap:` is not there (criterion 8); accessible label with name, level and alerts.
+- Tap on a reading or maintenance icon opens its details dialog, tap on the ring that of
+  the main entity (spec 3.7): each is a button with keyboard support and focus ring;
+  `hass-more-info` event; the 10 px rule. The sensor buttons lie on top of the ring's
+  button, not inside it (a button inside a button is invalid).
+  Unit tests check the event and its entity; the dialog itself is tried in the test Home
+  Assistant with real mouse and keyboard input.
+- Local preview page (`npm run demo`, served by Vite with polling) that reuses the test
+  fixtures and shows every state, level, device kind and size.
+- Geometry measured from the two reference screenshots and the sizes in spec 2.3: ring
+  diameter and stroke, glow radius, position of the three zones, type sizes.
+
+Done when: the preview page matches the reference screenshots for the two reference
+devices in a dark theme, every other state renders in both themes, acceptance criterion 10
+passes in the test Home Assistant, and the owner has
+confirmed or corrected the proposals for heater, humidifier and fan (spec 3.6).
+
+### Phase 4: Editor and picker
+
+- An own thin editor element around `ha-form` (section 3), with the schema built in a pure
+  module for the chosen device. `getStubConfig` prefers an entity of the integration;
+  `window.customCards` entry with `preview`, `documentationURL` and `getEntitySuggestion`.
+- `assertConfig` sends a config the form would damage to the YAML editor.
+- The `debug` block with a Copy button.
+
+Done when: acceptance criterion 7 passes on a storage dashboard of the test Home
+Assistant.
+
+### Phase 5: Translations
+
+- `src/translations/en.json` (the reference) and `de.json`, flat keys. A community
+  language is one new file named after its language tag, picked up at build time.
+- Fallback key by key: language with region, the language alone, English.
+- `scripts/check-translations.mjs`, part of `npm run lint`: fails on a missing key, a key
+  English lacks, an empty string, a lost `{placeholder}` and a badly named file.
+- Left in English on purpose: the product name, option names inside error messages, the
+  `debug` block and the console banner.
+- German follows Home Assistant's German and the integration's German strings.
+
+Done when: card and editor show no hard-coded string in either language.
+
+### Phase 6: Tests to Gold
+
+- Component tests for the card, the editor element, the picker entry and the debug block.
+- Coverage gate at 95 % in `vite.config.ts`; files that hold types only are left out.
+  `.github/workflows/ci.yml` runs `npm ci` and `npm run check` on every push and pull
+  request, with `GUIDE_ALLOW_HOST=1`.
+
+Done when: the check fails below the gate and passes on the main branch.
+
+### Phase 7: Documentation
+
+- README: what the card shows, the requirement (the integration), installation, every
+  option with its name in the form and in YAML, the colour rule with the PM2.5 scales, CSS
+  variables, examples, limits, troubleshooting, removal, the Gold table, development.
+- Images in `docs/images`; live demo in `site/`, published to GitHub Pages by a workflow.
+  To find out: whether the embed can show `pap:` icons; if not, the demo page registers
+  the icon set itself from the integration's repository at load time, so the card's
+  repository still holds no Philips artwork.
+- "Unofficial, not affiliated with Philips" in README, description and card picker text.
+
+Done when: a non-technical reader can install, configure and remove the card from the
+README alone.
+
+### Phase 8: Release and listing
+
+- `hacs.json` (`name`, `homeassistant`), `validate.yml` with the HACS action (category
+  `plugin`, on push, pull request and nightly, no check ignored), CODEOWNERS, two issue
+  forms, `SECURITY.md` pointing to GitHub's private vulnerability reporting (the owner
+  switches it on), `CHANGELOG.md`, MIT licence, GitHub description and topics.
+- Release flow: set `version` in `package.json`, add the notes to `CHANGELOG.md`, push,
+  publish a GitHub release tagged `v` plus the version. `release.yml` refuses a tag that
+  does not match `package.json`, runs `npm run check` and attaches the built file. The
+  card shows its version in the console and in its diagnostics.
+- Minimum Home Assistant version: candidate 2024.11, where the sections view and its grid
+  sizing became the default. Test it on that version with the integration, not assume it;
+  the integration's own minimum may be higher and then decides.
+- Test install through the Marketplace link on the owner's Home Assistant, then the
+  catalog submission (section 3).
+- A line in the integration's README that points to the card.
+
+Done when: acceptance criterion 9 passes and the card installs from a link on a clean Home
+Assistant.
+
+### Phase 9: Migration of the reference dashboard
+
+Swap the button-cards for the new card on the owner's dashboard, device by device, then
+remove the templates `ac_state`, `ac_readings`, `ac_notifications` and the icon set used
+for the ring. Findings from real use go back into the card.
+
+Done when: the owner's dashboard runs on the new card only.
+
+### Later: more gestures
+
+Version 1 only opens details dialogs on tap (spec 3.7). Later: tap, double tap and hold
+on the ring, each with a standard Home Assistant action and an optional confirmation, set
+from lists in the editor. Defaults to be agreed: tap stays the main entity's details, and
+for example hold for power. Design points known in advance: hold after 500 ms; a second tap
+within 250 ms is a double tap, so a single tap acts 250 ms late when a double-tap action
+is set; moving more than 10 px cancels; Enter and Space act as a tap; haptic feedback.
+
+## 5. Open points
+
+None block phase 1.
+
+| Point | Decide by |
+| --- | --- |
+| ~~Repository name~~ Settled on 2026-12-18: `kongo09/philips-airpurifier-card` | Done |
+| ~~Filter thresholds~~ Settled on 2026-12-18: they adapt to the type of the sensor's state, hours or percent (spec 3.5) | Done |
+| ~~The templates `ac_state`, `ac_readings` and `ac_notifications`~~ Received on 2026-12-18 and recorded in spec 2.3: `ac_state` has no visible effect, the other two give the sizes | Done |
+| ~~Value range of the `gas` and TVOC sensors~~ Settled on 2026-12-18 from the dumps: both are the gas level 1 to 4, a device has one of them, and both count towards the ring (spec 2.1, 3.3) | Done |
+| Defaults for filters that report percent: 10 % warning and 5 % alert are a proposal | Phase 2 |
+| Size above 360 px card width: the old templates cap icons and text there, so in a large card the ring grows and its content does not. Keep the caps, or let everything scale with the ring as spec 6 says? | Phase 3, on the preview page |
+| Design for heater, humidifier and fan (spec 3.6) | Phase 3, on the preview page |
+| Whether `preferred_index` is reported by every model with more than one index | Phase 2, from status data |
+| Which PM2.5 scale the owner's devices use: compare the device's light with the card at PM2.5 between 13 and 35 | Phase 9 |
+| Whether the public demo can show `pap:` icons | Phase 7 |
