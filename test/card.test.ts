@@ -297,13 +297,13 @@ describe("updates", () => {
     const early: HomeAssistant = { ...makeHass(), formatEntityState: () => "" };
     const card = await mount(early);
     expect(all(card, ".rows .value").map((el) => el.textContent)).toEqual(["4", "", ""]);
-    card.hass = { ...early, formatEntityState: makeHass().formatEntityState };
+    const later = makeHass();
+    card.hass = {
+      ...early,
+      formatEntityState: (stateObj, state) => later.formatEntityState(stateObj, state),
+    };
     await card.updateComplete;
-    expect(all(card, ".rows .value").map((el) => el.textContent)).toEqual([
-      "4",
-      "24 °C",
-      "46 %",
-    ]);
+    expect(all(card, ".rows .value").map((el) => el.textContent)).toEqual(["4", "24 °C", "46 %"]);
     const attribute = vi.fn(() => "37 °C");
     const workshop = await mount(makeHass(), { entity: DEVICES.cx5120 });
     workshop.hass = { ...workshop.hass, formatEntityAttributeValue: attribute } as HomeAssistant;
