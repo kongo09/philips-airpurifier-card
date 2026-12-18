@@ -354,7 +354,9 @@ Decisions taken in this phase, beyond or against the spec:
 - **Light theme:** the glow shrinks to a third (`--pap-ring-glow` 0.8 % of the card
   width), set when Home Assistant reports `themes.darkMode` false.
 - **An alert icon** carries a small dot besides its colour and blinking (spec 3.5, not by
-  colour alone).
+  colour alone). Changed after 0.1.0 at the owner's request: the dot appears only where
+  the icon does not blink (reduced motion), because the blinking is already a signal that
+  does not depend on colour, and the dot stood alone while the icon faded.
 - **Unavailable** hides the readings and the maintenance icons and shows Home Assistant's
   own word for the state, as spec 3.2 says.
 

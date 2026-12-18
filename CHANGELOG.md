@@ -4,6 +4,12 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
+## Unreleased
+
+- Changed: a filter or water icon that is due now no longer carries a small red dot while
+  it blinks; the dot stayed visible when the icon faded. Where the system is set to reduce
+  motion, the icon does not blink and carries the dot instead.
+
 ## 0.1.0
 
 The first release.

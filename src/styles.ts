@@ -176,17 +176,6 @@ export const cardStyles = css`
   .maintenance button[data-state="alert"] ha-icon {
     animation: blink 3s ease infinite;
   }
-  /* Not by colour alone: an alert carries a mark. */
-  .maintenance button[data-state="alert"]::after {
-    content: "";
-    position: absolute;
-    top: 0.6cqw;
-    right: calc(50% - 4.4cqw);
-    width: 1.6cqw;
-    height: 1.6cqw;
-    border-radius: 50%;
-    background: var(--_alert);
-  }
   .maintenance button[data-state="unknown"] {
     color: var(--disabled-text-color, #6f6f6f);
   }
@@ -199,9 +188,21 @@ export const cardStyles = css`
       opacity: 0.15;
     }
   }
+  /* Not by colour alone: an alert blinks, or, where motion is reduced and it
+     does not, it carries a mark instead. */
   @media (prefers-reduced-motion: reduce) {
     .maintenance button[data-state="alert"] ha-icon {
       animation: none;
+    }
+    .maintenance button[data-state="alert"]::after {
+      content: "";
+      position: absolute;
+      top: 0.6cqw;
+      right: calc(50% - 4.4cqw);
+      width: 1.6cqw;
+      height: 1.6cqw;
+      border-radius: 50%;
+      background: var(--_alert);
     }
   }
 

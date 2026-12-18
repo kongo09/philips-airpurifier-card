@@ -70,7 +70,8 @@ The icons for filters and water change colour when something is due:
 | Red, blinking | 24 h or less             | 5 % or less                | 10 % or less   |
 | Grey          | no value                 | no value                   | no value       |
 
-A red icon also carries a small dot, so it can be told apart without colour. Devices with a
+The blinking tells a red icon apart without relying on colour. If your system is set to
+reduce motion, the icon does not blink and carries a small dot instead. Devices with a
 water tank sensor but no water level show the tank: green with water, red without. Every
 limit can be changed (see [Filters and water](#filters-and-water)).
 
