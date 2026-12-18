@@ -41,6 +41,44 @@ const filters = (hours: string): Changes => ({
 
 const SECTIONS: Section[] = [
   {
+    title: "Overview",
+    note: "The README's images of the states are taken from this section, in both themes.",
+    width: 260,
+    samples: [
+      {
+        label: "Clean air",
+        config: { show_name: true },
+        changes: { ...bedroom("4"), ...filters("400"), "sensor.bedroom_water_level": "80" },
+      },
+      {
+        label: "Poor air, filter and water due",
+        config: { show_name: true },
+        changes: {
+          ...bedroom("48", "8"),
+          ...filters("400"),
+          "sensor.bedroom_pre_filter": "50",
+          "sensor.bedroom_water_level": "0",
+        },
+      },
+      {
+        label: "Simple purifier",
+        config: { entity: DEVICES.ac0850, show_name: true },
+        changes: { "sensor.study_pm2_5": "14", "sensor.study_indoor_allergen_index": "3" },
+      },
+      { label: "Heater", config: { entity: DEVICES.cx5120, show_name: true } },
+      { label: "Humidifier", config: { entity: DEVICES.hu1509, show_name: true } },
+      {
+        label: "Off",
+        config: { show_name: true },
+        changes: {
+          [DEVICES.ac2729]: "off",
+          ...filters("400"),
+          "sensor.bedroom_water_level": "80",
+        },
+      },
+    ],
+  },
+  {
     title: "Reference",
     note: "The two devices of the reference screenshots, with their readings at the time.",
     width: 616,

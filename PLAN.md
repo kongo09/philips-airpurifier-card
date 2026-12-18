@@ -1,6 +1,7 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 to 6 done (phase 6 without its first run on GitHub).
+Status: agreed on 2026-12-18; phases 1 to 7 done (phases 6 and 7 without their first runs
+on GitHub).
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -488,6 +489,42 @@ functions and lines.
 Done when: a non-technical reader can install, configure and remove the card from the
 README alone.
 
+**Done on 2026-12-18, except the first run of the Pages workflow**, which waits for the
+repository (open points). 217 tests; coverage 99.7 % statements, 97.3 % branches, 100 %
+functions and lines.
+
+- `README.md` follows the structure of the plan: the ring with the colour rule and the
+  three PM2.5 scales, what is inside the ring, the maintenance limits, the taps, the
+  requirements, installation (Marketplace badge, HACS for older versions, by hand), adding
+  the card, every option with its form label, YAML name and default, the CSS variables,
+  examples, known limits, troubleshooting, removal, the Gold table, development and the
+  licence. The requirement says Home Assistant 2026.12, the version the card is tested on;
+  phase 8 lowers it if an older version passes.
+- `LICENSE` (MIT) was brought forward from phase 8, because the README links to it.
+- Images in `docs/images`: the six states in light and dark come from a new "Overview"
+  section of the preview page, taken at twice the pixel density with reduced motion, so a
+  blinking icon is caught in full colour; the editor comes from the test Home Assistant
+  with the simulated AC2729 given healthy filters for the shot and reset afterwards.
+- **Live demo** in `site/index.html`, published by `.github/workflows/pages.yml` together
+  with the built card. Found while building it:
+  - The embed elements' entity registry keeps `platform` and `device_id` but drops
+    `translation_key`, so discovery finds nothing there. The demo cards name their sensors
+    with `entities`, and the page says why.
+  - The `pap:` icons: the page registers the icon set itself from the integration's
+    repository at the pinned commit (raw.githubusercontent.com allows this), so the card's
+    repository still holds no Philips artwork.
+  - The simulated thermostat computes its own `hvac_action` and reports "preheating"; the
+    page replaces that computation for its one heater. If the simulation changes, the
+    heater only loses its warm colour.
+  - **A bug in the card:** it did not render again when Home Assistant replaced
+    `formatEntityState` without a state change, which the demo does once its translations
+    have loaded; the rows stayed empty. Fixed in `shouldUpdate`, with a test that failed
+    before the fix.
+- Checked on a local static server in the dev container, which serves the page and the
+  built card as Pages will: the three cards render with the integration's icons, the
+  buttons change the air quality, the filters and the power, and the heater and the
+  humidifier show their colours. The browser console stays free of errors.
+
 ### Phase 8: Release and listing
 
 - `hacs.json` (`name`, `homeassistant`), `validate.yml` with the HACS action (category
@@ -541,5 +578,5 @@ None block phase 1.
 | Default size 12 × 6 and the two-row layout of a 3 × 3 cell: accepted, to be tried on the owner's dashboard | Phase 9 |
 | Whether `preferred_index` is reported by every model with more than one index | Phase 2, from status data |
 | Which PM2.5 scale the owner's devices use: compare the device's light with the card at PM2.5 between 13 and 35 | Phase 9 |
-| Whether the public demo can show `pap:` icons | Phase 7 |
-| The GitHub repository `kongo09/philips-airpurifier-card` does not exist yet; the owner creates it and decides when to push. CI's first run on the main branch closes phase 6 | Before phase 8 |
+| ~~Whether the public demo can show `pap:` icons~~ Settled on 2026-12-18: the demo page registers them from the integration's repository | Done |
+| The GitHub repository `kongo09/philips-airpurifier-card` does not exist yet; the owner creates it and decides when to push. CI's first run on the main branch closes phase 6; the first run of the Pages workflow closes phase 7, after the owner chooses "GitHub Actions" under Settings > Pages | Before phase 8 |

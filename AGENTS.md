@@ -66,7 +66,10 @@ Other scripts:
 | `npm run format` | Formats the code with Prettier.                                             |
 
 The preview page takes the `pap:` icons from the test Home Assistant through a proxy; when
-it is not running, the page shows the card's fallback icons.
+it is not running, the page shows the card's fallback icons. The README's images of the
+states are taken from its "Overview" section. The public demo is `site/index.html`; it runs
+the built card on Home Assistant's embed elements and is published to GitHub Pages by
+`.github/workflows/pages.yml`.
 
 After a rebuild, reload the Home Assistant page without the cache to get the new card.
 File change events do not cross the Windows-to-container mount, so `dev` and the preview
