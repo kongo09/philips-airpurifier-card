@@ -289,6 +289,27 @@ describe("updates", () => {
     expect(render).toHaveBeenCalledTimes(5);
     expect(card.getAttribute("layout")).toBe("panel");
   });
+
+  it("renders again when Home Assistant's formatters are replaced", async () => {
+    // Before its translations have loaded, Home Assistant formats some states
+    // as empty text, and later replaces the format functions without a state
+    // change (found on the live demo page).
+    const early: HomeAssistant = { ...makeHass(), formatEntityState: () => "" };
+    const card = await mount(early);
+    expect(all(card, ".rows .value").map((el) => el.textContent)).toEqual(["4", "", ""]);
+    card.hass = { ...early, formatEntityState: makeHass().formatEntityState };
+    await card.updateComplete;
+    expect(all(card, ".rows .value").map((el) => el.textContent)).toEqual([
+      "4",
+      "24 °C",
+      "46 %",
+    ]);
+    const attribute = vi.fn(() => "37 °C");
+    const workshop = await mount(makeHass(), { entity: DEVICES.cx5120 });
+    workshop.hass = { ...workshop.hass, formatEntityAttributeValue: attribute } as HomeAssistant;
+    await workshop.updateComplete;
+    expect(attribute).toHaveBeenCalled();
+  });
 });
 
 describe("editor and card picker", () => {

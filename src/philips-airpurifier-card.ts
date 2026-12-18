@@ -83,6 +83,14 @@ export class PhilipsAirpurifierCard extends LitElement {
     if (!old || !hass) return true;
     if (old.entities !== hass.entities || old.devices !== hass.devices) return true;
     if (old.localize !== hass.localize || old.language !== hass.language) return true;
+    // Replaced when translations, the locale or the entity registry change,
+    // possibly without any state change (seen on the live demo).
+    if (
+      old.formatEntityState !== hass.formatEntityState ||
+      old.formatEntityAttributeValue !== hass.formatEntityAttributeValue
+    ) {
+      return true;
+    }
     if (old.themes?.darkMode !== hass.themes?.darkMode) return true;
     return this._watched.some((id) => old.states[id] !== hass.states[id]);
   }
