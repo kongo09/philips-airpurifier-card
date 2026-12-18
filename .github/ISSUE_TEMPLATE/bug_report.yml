@@ -1,0 +1,47 @@
+name: Something does not work
+description: The card shows the wrong thing, a wrong colour, or an error.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. The diagnostics text below answers most questions
+        at once, so please include it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: The ring is blue-purple, but the light on the device is blue.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >
+        Edit the card, switch on "Diagnostics", save, select "Copy" on the card and paste
+        the text here. Over plain HTTP the Copy button does not work: select the text and
+        copy it by hand. It contains your entity names, but no passwords or tokens.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Which device?
+      description: The model number on the device or in Home Assistant, for example AC2729.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: The card's configuration
+      description: Edit the card, select "Show code editor" and copy the text. Only needed if you changed options.
+      render: yaml
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: >
+        Screenshots, or what you already tried. Please leave out IP addresses, MAC
+        addresses and device IDs.

@@ -97,7 +97,10 @@ and state.
 
 ## What you need
 
-- Home Assistant 2026.12 or later.
+- Home Assistant 2025.2 or later. The card is developed on version 2026.12 and tested on
+  2025.2 as well, the oldest version the integration runs on. A few things need a newer
+  Home Assistant: the card is suggested under "By entity" from 2026.6 on, and on older
+  versions the field **More rows** in the card's settings is a small YAML box.
 - The custom integration
   [philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap), with
   your device set up in it. The card finds the device's sensors through this integration
@@ -337,7 +340,7 @@ The card's file is not loaded. Reload the browser page; in the Home Assistant ap
 reopen the app. If it stays, check under **Settings** > **Dashboards** > **Resources** that
 the card is listed.
 
-**The card says "Entity not found"**
+**The card says "Entity not available"**
 The entity in the card's settings no longer exists, for example after it was renamed. Edit
 the card and choose the device again.
 
@@ -383,7 +386,7 @@ a card:
 | Discovery                | The card finds the device's sensors by itself, and is suggested for the integration's devices when you add a card.                                                              |
 | Translations             | All texts are in language files, English and German. Sensor names, numbers and units come from Home Assistant. More languages can be added.                                     |
 | Unavailable devices      | Off, unavailable, unknown and missing entities are shown cleanly, without errors in the browser's log.                                                                          |
-| Repairs                  | A removed or renamed entity gives a clear "Entity not found" on the card. Missing icons fall back to plain ones.                                                                |
+| Repairs                  | A removed or renamed entity gives a clear "Entity not available" on the card. Missing icons fall back to plain ones.                                                            |
 | Diagnostics              | A switch shows a block of text on the card to copy into a bug report, without secrets.                                                                                          |
 | Test coverage            | More than 95 % of the code is covered by automated tests, checked on every change. The card is also tested in a real Home Assistant with the integration and simulated devices. |
 | Documentation            | This page: supported devices, every option, examples, limits, troubleshooting, installation and removal.                                                                        |

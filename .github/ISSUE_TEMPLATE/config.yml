@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with the device or its integration
+    url: https://github.com/kongo09/philips-airpurifier-coap/issues
+    about: If the device is wrong in Home Assistant everywhere, not only on this card, the integration is the place to look.

@@ -1,7 +1,7 @@
 # Implementation plan: philips-airpurifier-card
 
 Status: agreed on 2026-12-18; phases 1 to 7 done (phases 6 and 7 without their first runs
-on GitHub).
+on GitHub); phase 8 prepared, its GitHub steps wait for the owner.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -545,6 +545,39 @@ functions and lines.
 Done when: acceptance criterion 9 passes and the card installs from a link on a clean Home
 Assistant.
 
+**Prepared on 2026-12-18; everything that happens on GitHub waits for the owner** (open
+points).
+
+- In the repository: `hacs.json`, `.github/workflows/validate.yml` (HACS action, category
+  `plugin`, on branch pushes, pull requests, nightly and after the release workflow, no
+  check ignored), `.github/workflows/release.yml` (refuses a tag that does not match
+  `package.json`, runs `npm run check`, attaches `philips-airpurifier-card.js`),
+  `.github/CODEOWNERS`, two issue forms (a bug form that asks for the diagnostics and the
+  model, and reminds people to leave out addresses and device IDs; an idea form), a link
+  to the integration's issues for device problems, `SECURITY.md` and `CHANGELOG.md` with a
+  prepared entry for 0.1.0. `package.json` stays at 0.0.0: setting the version is the
+  release step.
+- **Minimum Home Assistant version: 2025.2.0,** set in `hacs.json` and stated in the
+  README. Tested, not assumed:
+  - On 2024.11.3, the plan's candidate, the integration at the pinned commit does not
+    load: it imports `homeassistant.helpers.service_info.dhcp`, which 2025.1.4 lacks and
+    2025.2.5 has. The integration's own `hacs.json` claims 2024.8.0; that is a matter for
+    the integration.
+  - On 2025.2.5, a temporary instance next to the test setup, built from the same image
+    recipe and onboarded by the same script: the nine simulated devices, every card of the
+    devices, sizes and masonry views with the same values as on 2026.12, taps on the large
+    reading, a maintenance icon and the ring opening the right dialogs, the card picker
+    with its preview, and the editor with all sections, its preview and a change written
+    to the config. No errors in the browser console.
+  - What needs a newer version: the "By entity" suggestion (2026.6), and "More rows",
+    which 2025.2 shows as a YAML box because its object selector has no `fields`. Both are
+    in the README.
+  - Found on the way: Home Assistant 2025.2 merges devices that report the same MAC
+    address. The simulated devices all report the placeholder MAC of the loopback address,
+    so the test instance gave each host its own unreachable address instead; 2026.12 keeps
+    them apart either way. The temporary instance, its volume and the images were removed
+    afterwards.
+
 ### Phase 9: Migration of the reference dashboard
 
 Swap the button-cards for the new card on the owner's dashboard, device by device, then
@@ -580,3 +613,5 @@ None block phase 1.
 | Which PM2.5 scale the owner's devices use: compare the device's light with the card at PM2.5 between 13 and 35 | Phase 9 |
 | ~~Whether the public demo can show `pap:` icons~~ Settled on 2026-12-18: the demo page registers them from the integration's repository | Done |
 | The GitHub repository `kongo09/philips-airpurifier-card` does not exist yet; the owner creates it and decides when to push. CI's first run on the main branch closes phase 6; the first run of the Pages workflow closes phase 7, after the owner chooses "GitHub Actions" under Settings > Pages | Before phase 8 |
+| Owner's steps for phase 8: description and topics on GitHub, private vulnerability reporting on, version 0.1.0 in `package.json` and the first release, a passing validation run, the install through the Marketplace link on a clean Home Assistant, the catalog submission, a line in the integration's README | Phase 8 |
+| The integration's `hacs.json` says 2024.8.0, but it needs Home Assistant 2025.2 (see phase 8) | The integration's owner |

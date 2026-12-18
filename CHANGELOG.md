@@ -1,0 +1,22 @@
+# Changelog
+
+What changed in each release, newest first. The same text is on the
+[releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
+Assistant shows it when it offers an update.
+
+## 0.1.0
+
+The first release.
+
+- A ring in the colour of the air quality, by the rule of the light on the device: the
+  worst of PM2.5, allergen index and gas, with the PM2.5 limits of the standard, Chinese or
+  Indian models, or your own.
+- Inside the ring: an icon for each filter and for the water, green, orange or blinking
+  red; the index the device shows as a large number; the other readings below it.
+- Every device of the philips-airpurifier-coap integration: purifiers, purifiers with a
+  humidifier, humidifiers, heaters and fans. Heaters and humidifiers show the colour of
+  what they do.
+- A tap on a reading or an icon opens the details of that sensor; a tap on the ring opens
+  the details of the device.
+- A visual editor for every option, suggestions when you add a card for a device, English
+  and German, and diagnostics to copy into a bug report.
