@@ -1,6 +1,6 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 to 3 done.
+Status: agreed on 2026-12-18; phases 1 to 4 done.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -367,6 +367,56 @@ Decisions taken in this phase, beyond or against the spec:
 
 Done when: acceptance criterion 7 passes on a storage dashboard of the test Home
 Assistant.
+
+**Done on 2026-12-18.** 199 tests; coverage 99.7 % statements, 97.2 % branches, 100 %
+functions and lines.
+
+- **Modules:** `src/editor.ts` (the form for a device, form data in both directions,
+  `assertConfig`, the picker's stub config and the entity suggestion), `src/editor-element.ts`
+  (the element around `ha-form`, and loading `ha-form` through the button card's editor),
+  `src/debug.ts` (the diagnostics text).
+- **Checked in the test Home Assistant 2026.12.2** (Playwright, on a storage dashboard
+  created over the websocket API): "Add to dashboard", "By card", search "Philips" shows
+  the card with a live preview; picking it opens the visual editor with a purifier of the
+  integration; switching on the name, unticking the PM2.5 row and setting the hour warning
+  to 100 changes the preview, and Home Assistant stores exactly
+  `{type, entity, show_name: true, hide: [pm25], filter_hours_warning: 100}`
+  (criterion 7). "By entity" on `fan.bedroom` offers the card under "Community"
+  (`getEntitySuggestion`). "Another entity" as the large reading shows an entity picker.
+  The diagnostics block lists every role found, the decisions and whether the `pap:`
+  icons loaded (criterion 8's hint). No console errors.
+- **The form, per section:** entity (only the integration's fan, humidifier and climate
+  entities), name and "show the name"; air quality (ring colour, PM2.5 scale, three
+  number fields for a custom scale); readings (large reading, the rows as check boxes,
+  extra rows as a list with entity and icon); filters and water (on/off, the icons as check
+  boxes, threshold pairs only for the kinds the device has: hours, percent, water level);
+  sensors (one picker per role, the helper names the entity discovery found); diagnostics.
+  A section the device has nothing for is left out (a heater has no air quality and no
+  filters).
+
+Decisions taken in this phase, beyond or against the plan:
+
+- **Defaults are shown, not written.** The form fills in every default, so a switch never
+  reads "off" for something the card does, and the config it writes leaves values equal
+  to the default out. This replaces section 3's rule of writing out default-on options in a
+  new card's config: a card from the picker is just `type` and `entity`.
+- **Rows and icons are ticked when shown** and written as `hide`. A `hide` entry for a row
+  or icon the device does not have stays untouched, since the form cannot show it.
+- **Large reading from another entity:** the list ends with "Another entity", which shows
+  an entity picker. Until one is picked the config holds `primary: entity`, which the card
+  treats as `auto`; otherwise the picker would vanish with the choice. A select that
+  accepts typed values was tried first and showed raw values instead of labels.
+- **Extra rows** use the object selector with `fields` and `multiple`, present in Home
+  Assistant 2026.12. On a version without it Home Assistant shows that field as YAML; to be
+  checked with the minimum version in phase 8.
+- **Threshold labels** are "Orange at" and "Red at", with the kind ("Filters that count
+  hours") as the helper: the longer labels were cut off in the number fields.
+- **Diagnostics** take at most half of a card with a fixed height and scroll, so the ring
+  stays visible. The Copy button needs a secure page (HTTPS); on plain HTTP, like the test
+  Home Assistant, the text can be selected by hand.
+- **Picker's stub config:** the first purifier of the integration in registry order,
+  else any of its devices, else an empty card. A purifier-humidifier has a fan and a
+  humidifier entity; both are offered and both give the same card.
 
 ### Phase 5: Translations
 

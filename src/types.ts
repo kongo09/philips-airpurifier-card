@@ -135,6 +135,16 @@ export interface CustomCardEntry {
   description?: string;
   preview?: boolean;
   documentationURL?: string;
+  /** Since Home Assistant 2026.6: a card for an entity the user picked first. */
+  getEntitySuggestion?: (
+    hass: HomeAssistant,
+    entityId: string,
+  ) => { config: PhilipsAirpurifierCardConfig } | null;
+}
+
+/** Home Assistant's card helpers, used to load its form element. */
+export interface CardHelpers {
+  createCardElement: (config: { type: string }) => unknown;
 }
 
 declare global {
@@ -144,5 +154,6 @@ declare global {
     customCards?: CustomCardEntry[];
     /** Icon sets registered by integrations; the integration's is "pap". */
     customIcons?: Record<string, unknown>;
+    loadCardHelpers?: () => Promise<CardHelpers>;
   }
 }

@@ -268,6 +268,29 @@ export const cardStyles = css`
     }
   }
 
+  /* At most half of a card with a fixed height, so the ring stays visible. */
+  .debug {
+    flex: 0 1 auto;
+    max-height: 50%;
+    overflow: auto;
+    padding: 8px 16px 16px;
+    font-size: 12px;
+    color: var(--secondary-text-color);
+  }
+  .debug button {
+    font: inherit;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--divider-color, currentColor);
+    color: var(--primary-text-color);
+  }
+  .debug pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: text;
+    margin: 8px 0 0;
+  }
+
   .word {
     position: absolute;
     inset: 0;

@@ -290,3 +290,71 @@ describe("updates", () => {
     expect(card.getAttribute("layout")).toBe("panel");
   });
 });
+
+describe("editor and card picker", () => {
+  it("opens its own editor once Home Assistant's form is there", async () => {
+    customElements.define("ha-form", class extends HTMLElement {});
+    const editor = await PhilipsAirpurifierCard.getConfigElement();
+    expect(editor.tagName.toLowerCase()).toBe("philips-airpurifier-card-editor");
+  });
+
+  it("starts the picker with a purifier of the integration", () => {
+    const stub = PhilipsAirpurifierCard.getStubConfig(makeHass(), [DEVICES.ac0850]);
+    expect(stub).toEqual({ entity: DEVICES.ac0850 });
+  });
+
+  it("is in the picker with a preview, its documentation and suggestions", () => {
+    const entry = window.customCards?.find((card) => card.type === CARD_TYPE);
+    expect(entry).toMatchObject({
+      name: "Philips Air Purifier Card",
+      preview: true,
+      documentationURL: "https://github.com/kongo09/philips-airpurifier-card",
+    });
+    expect(entry?.description).toContain("philips_airpurifier_coap");
+    expect(entry?.getEntitySuggestion?.(makeHass(), DEVICES.ac2729)).toEqual({
+      config: { type: `custom:${CARD_TYPE}`, entity: DEVICES.ac2729 },
+    });
+  });
+});
+
+describe("diagnostics", () => {
+  const clipboard = (writeText: (text: string) => Promise<void>) => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+  };
+
+  it("shows what the card found and copies it", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn(() => Promise.resolve());
+    clipboard(writeText);
+    const card = await mount(makeHass(), { debug: true });
+    expect(one(card, ".debug pre").textContent).toContain("entity: fan.bedroom = on");
+    const button = one(card, ".debug button");
+    expect(button.textContent.trim()).toBe("Copy");
+    button.click();
+    await vi.waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(expect.stringContaining("philips-airpurifier-card"));
+    });
+    await card.updateComplete;
+    expect(one(card, ".debug button").textContent.trim()).toBe("Copied");
+    vi.advanceTimersByTime(2000);
+    await card.updateComplete;
+    expect(one(card, ".debug button").textContent.trim()).toBe("Copy");
+  });
+
+  it("keeps the text to select by hand when there is no clipboard", async () => {
+    const writeText = vi.fn(() => Promise.reject(new Error("not allowed")));
+    clipboard(writeText);
+    const card = await mount(makeHass(), { debug: true });
+    one(card, ".debug button").click();
+    await vi.waitFor(() => {
+      expect(writeText).toHaveBeenCalled();
+    });
+    await card.updateComplete;
+    expect(one(card, ".debug button").textContent.trim()).toBe("Copy");
+  });
+
+  it("is not there without the option", async () => {
+    const card = await mount(makeHass());
+    expect(root(card).querySelector(".debug")).toBeNull();
+  });
+});

@@ -1,5 +1,8 @@
 import { LitElement, html, nothing, svg } from "lit";
 import type { PropertyValues, TemplateResult } from "lit";
+import { debugText } from "./debug";
+import { entitySuggestion, stubConfig } from "./editor";
+import { EDITOR_TAG, loadForm } from "./editor-element";
 import { localize, pageLanguage } from "./localize";
 import type { StringKey } from "./localize";
 import { buildView, watchedEntities } from "./model";
@@ -9,6 +12,7 @@ import { TapGuard } from "./tap";
 import type { GridOptions, HomeAssistant, PhilipsAirpurifierCardConfig } from "./types";
 
 export const CARD_TYPE = "philips-airpurifier-card";
+const DOCUMENTATION = "https://github.com/kongo09/philips-airpurifier-card";
 
 /** Waits this long for the integration's icon set before showing fallbacks again. */
 const ICON_RETRY_MS = 2000;
@@ -21,6 +25,7 @@ export class PhilipsAirpurifierCard extends LitElement {
     hass: { attribute: false },
     layout: { reflect: true },
     _config: { state: true },
+    _copied: { state: true },
   };
 
   static override styles = cardStyles;
@@ -32,6 +37,22 @@ export class PhilipsAirpurifierCard extends LitElement {
   private _watched: string[] = [];
   private readonly _tap = new TapGuard();
   private _iconRetry?: ReturnType<typeof setTimeout>;
+  private _copied = false;
+
+  /** The visual editor. */
+  static async getConfigElement(): Promise<HTMLElement> {
+    await loadForm();
+    return document.createElement(EDITOR_TAG);
+  }
+
+  /** The config a new card starts with in the card picker. */
+  static getStubConfig(
+    hass: HomeAssistant,
+    entities?: string[],
+    entitiesFallback?: string[],
+  ): Omit<PhilipsAirpurifierCardConfig, "type"> {
+    return stubConfig(hass, entities, entitiesFallback);
+  }
 
   setConfig(config: PhilipsAirpurifierCardConfig): void {
     if (typeof config.entity !== "string") {
@@ -56,7 +77,7 @@ export class PhilipsAirpurifierCard extends LitElement {
 
   /** Renders again only when one of the card's own entities or the registries change. */
   protected override shouldUpdate(changed: PropertyValues): boolean {
-    if (changed.has("_config") || changed.has("layout")) return true;
+    if (changed.has("_config") || changed.has("layout") || changed.has("_copied")) return true;
     const old = changed.get("hass") as HomeAssistant | undefined;
     const hass = this.hass;
     if (!old || !hass) return true;
@@ -140,7 +161,37 @@ export class PhilipsAirpurifierCard extends LitElement {
             </button>`
           : nothing
       }
+      ${this._config.debug ? this._renderDebug(view) : nothing}
     </ha-card>`;
+  }
+
+  private async _copyDebug(text: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(text);
+      this._copied = true;
+      setTimeout(() => {
+        this._copied = false;
+      }, 2000);
+    } catch {
+      // No clipboard (plain http): the text can still be selected by hand.
+    }
+  }
+
+  /** The `debug` option: what the card found, to copy into a bug report. */
+  private _renderDebug(view: CardView): TemplateResult | typeof nothing {
+    if (!this.hass || !this._config) return nothing;
+    const text = debugText(__VERSION__, this.hass, this._config, view, hasPapIcons());
+    return html`<div class="debug">
+      <button
+        type="button"
+        @click=${() => {
+          void this._copyDebug(text);
+        }}
+      >
+        ${this._t(this._copied ? "debug.copied" : "debug.copy")}
+      </button>
+      <pre>${text}</pre>
+    </div>`;
   }
 
   private _stateText(view: CardView): string {
@@ -262,7 +313,14 @@ if (!customElements.get(CARD_TYPE)) {
   window.customCards.push({
     type: CARD_TYPE,
     name: localize("card.name", pageLanguage()),
-    description: localize("card.description", pageLanguage()),
+    // Read when the card picker opens, in the language of that moment.
+    get description() {
+      return localize("card.description", pageLanguage());
+    },
+    preview: true,
+    documentationURL: DOCUMENTATION,
+    getEntitySuggestion: (hass, entityId) =>
+      entitySuggestion(hass, entityId, `custom:${CARD_TYPE}`),
   });
   console.info(`%c PHILIPS-AIRPURIFIER-CARD %c ${__VERSION__} `, "font-weight:bold", "");
 }
