@@ -12,6 +12,9 @@ export default defineConfig({
   server: {
     // File change events do not cross the Windows-to-container mount.
     watch: { usePolling: true, interval: 300 },
+    // The preview page loads the integration's icon set from the test Home
+    // Assistant, as the frontend does; without it the card shows fallbacks.
+    proxy: { "/philips_airpurifier_coap": "http://homeassistant:8123" },
   },
   build: {
     // One self-contained module, named after the repository so the Marketplace

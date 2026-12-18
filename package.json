@@ -20,7 +20,7 @@
     "test:watch": "node scripts/guard.mjs && vitest",
     "coverage": "node scripts/guard.mjs && vitest run --coverage",
     "check": "npm run typecheck && npm run lint && npm run coverage && npm run build",
-    "demo": "node scripts/guard.mjs && vite --host 0.0.0.0 --port 5173 --strictPort",
+    "demo": "node scripts/guard.mjs && vite demo --config vite.config.ts --host 0.0.0.0 --port 5173 --strictPort",
     "ha:onboard": "node scripts/guard.mjs && node scripts/ha-onboard.mjs",
     "sim": "node scripts/guard.mjs && node scripts/sim.mjs",
     "ha:snapshot": "node scripts/guard.mjs && node scripts/ha-snapshot.mjs"
@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@mdi/js": "^7.4.47",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",

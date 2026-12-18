@@ -1,6 +1,7 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phases 1 and 2 done.
+Status: agreed on 2026-12-18; phases 1 to 3 done, phase 3 waiting for the owner's look at
+the heater, humidifier and fan designs.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -299,6 +300,62 @@ Done when: the preview page matches the reference screenshots for the two refere
 devices in a dark theme, every other state renders in both themes, acceptance criterion 10
 passes in the test Home Assistant, and the owner has
 confirmed or corrected the proposals for heater, humidifier and fan (spec 3.6).
+
+**Done on 2026-12-18, except the owner's confirmation of spec 3.6** (asked for with this
+commit). 140 tests; coverage 99.7 % statements, 97.2 % branches, 100 % functions and
+lines.
+
+- **Element:** `src/philips-airpurifier-card.ts` renders the view object from phase 2;
+  `src/styles.ts` holds the geometry, `src/tap.ts` the 10 px rule, `src/localize.ts` and
+  `src/translations/en.json` the texts.
+- **Geometry, measured on the reference screenshots** (D is the ring's outer diameter,
+  88.8 % of the card width): stroke 3.8 % D, glow 4.4 % D; maintenance row centred 23.5 % D
+  above the middle, icons 7.5 % D, 15.4 % D apart; primary value with cap height 12.6 % D,
+  its icon centred 17 % D left of the middle; rows centred 13.7, 23.1 and 32.3 % D below the
+  middle, icon 9.5 % D left, value 6 % D right. Everything is in container units, so the
+  content scales with the ring. A side-by-side comparison of the card at the reference size
+  with both screenshots shows the same layout. Remaining differences come from Home
+  Assistant's formatting: "24.0 °C" for "24 °C" (the entity's display precision) and "45%"
+  for "45 %" (the user's language).
+- **Checked in the test Home Assistant** (Playwright, real mouse and keyboard): a click on
+  the primary reading, a row and a maintenance icon opens that sensor's dialog; a click on
+  the ring and on the empty space inside it opens the main entity's; Enter on a row and
+  Space on the ring do the same; a 40 px drag opens nothing (criterion 10). Tab order: ring,
+  maintenance icons, primary, rows. All nine devices render in the dark and the light
+  theme, at 390 px phone width, in a masonry view, in sections cells from 3 × 3 to 12 × 6
+  and in a panel view; the missing entity shows Home Assistant's own warning text; no
+  console errors.
+- **Preview page:** `npm run demo`, <http://127.0.0.1:5174>. It renders the card from the
+  test fixtures with stand-ins for `ha-card`, `ha-icon`, `ha-state-icon` and `ha-alert`
+  (`demo/ha-stubs.ts`), in sections for the reference devices, air quality levels,
+  maintenance states, all nine devices, off, unavailable, missing and empty states, and
+  sizes from 120 to 480 px, with a switch for the light theme. Material Design icons come
+  from `@mdi/js` (a dev dependency, not bundled into the card). The `pap:` icons come from
+  the test Home Assistant: the preview server proxies `/philips_airpurifier_coap` to it and
+  the page loads the integration's own icon loader, so the repository holds no Philips
+  artwork. Without the test Home Assistant the page shows the card's fallback icons, which
+  is criterion 8's case.
+
+Decisions taken in this phase, beyond or against the spec:
+
+- **Default size 12 columns × 6 rows** instead of spec 6's 6 × 6. At 6 columns a sections
+  view with four sections gives the card about 150 px, where the rows become hard to read.
+  Twelve columns is a full section, like the reference dashboard. The minimum stays 3 × 3.
+  To raise: spec 6 says 6 × 6.
+- **Two more CSS variables**, `--pap-ring-heating` (`#ff6f22`) and
+  `--pap-ring-humidifying` (`#26c6da`), for spec 3.6's warm and blue-green rings. Spec 6
+  lists the others only. To raise with the spec 3.6 confirmation.
+- **Fan ring** in the theme's primary colour, as spec 3.6 says; with Home Assistant's
+  default theme that is light blue.
+- **Small cards:** row text never goes below 9 px where there is room, but never above the
+  row pitch; in a ring under 150 px (a 3 × 3 cell) only the first two rows are shown, the
+  others are one tap away in the dialog.
+- **Light theme:** the glow shrinks to a third (`--pap-ring-glow` 0.8 % of the card
+  width), set when Home Assistant reports `themes.darkMode` false.
+- **An alert icon** carries a small dot besides its colour and blinking (spec 3.5, not by
+  colour alone).
+- **Unavailable** hides the readings and the maintenance icons and shows Home Assistant's
+  own word for the state, as spec 3.2 says.
 
 ### Phase 4: Editor and picker
 

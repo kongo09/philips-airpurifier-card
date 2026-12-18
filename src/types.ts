@@ -43,7 +43,7 @@ export interface HomeAssistant {
   /** The user's language, e.g. "de". */
   language?: string;
   /** Home Assistant's own texts. Changes identity when translations load. */
-  localize?: (key: string) => string;
+  localize?: (key: string, values?: Record<string, string>) => string;
   themes?: { darkMode?: boolean };
 }
 
@@ -142,5 +142,7 @@ declare global {
 
   interface Window {
     customCards?: CustomCardEntry[];
+    /** Icon sets registered by integrations; the integration's is "pap". */
+    customIcons?: Record<string, unknown>;
   }
 }

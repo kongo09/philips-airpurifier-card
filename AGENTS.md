@@ -65,6 +65,9 @@ Other scripts:
 | `npm test`       | Runs the unit tests once; `npm run test:watch` keeps them running.          |
 | `npm run format` | Formats the code with Prettier.                                             |
 
+The preview page takes the `pap:` icons from the test Home Assistant through a proxy; when
+it is not running, the page shows the card's fallback icons.
+
 After a rebuild, reload the Home Assistant page without the cache to get the new card.
 File change events do not cross the Windows-to-container mount, so `dev` and the preview
 server poll for changes.

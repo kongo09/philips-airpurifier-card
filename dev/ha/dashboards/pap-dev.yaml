@@ -102,3 +102,61 @@ views:
               action: perform-action
               perform_action: pap_sim.reset
               data: { device: ac2729 }
+  # The card at the sizes a sections view allows, from the smallest up, and in
+  # a masonry view.
+  - title: Sizes
+    path: sizes
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: 3 × 3, 6 × 3, 6 × 6
+          - type: custom:philips-airpurifier-card
+            entity: fan.bedroom
+            grid_options: { columns: 3, rows: 3 }
+          - type: custom:philips-airpurifier-card
+            entity: fan.office
+            grid_options: { columns: 3, rows: 3 }
+          - type: custom:philips-airpurifier-card
+            entity: fan.bedroom
+            grid_options: { columns: 6, rows: 3 }
+          - type: custom:philips-airpurifier-card
+            entity: fan.bedroom
+            show_name: true
+            grid_options: { columns: 6, rows: 6 }
+          - type: custom:philips-airpurifier-card
+            entity: climate.workshop
+            grid_options: { columns: 6, rows: 6 }
+      - type: grid
+        cards:
+          - type: heading
+            heading: 12 × 4, missing entity
+          - type: custom:philips-airpurifier-card
+            entity: fan.office
+            show_name: true
+            grid_options: { columns: 12, rows: 4 }
+          - type: custom:philips-airpurifier-card
+            entity: fan.does_not_exist
+  - title: Masonry
+    path: masonry
+    cards:
+      - type: custom:philips-airpurifier-card
+        entity: fan.bedroom
+        show_name: true
+      - type: custom:philips-airpurifier-card
+        entity: humidifier.guestroom
+  # One card per view, for comparing with the reference screenshots.
+  - title: Reference 1
+    path: reference-1
+    type: panel
+    cards:
+      - type: custom:philips-airpurifier-card
+        entity: fan.bedroom
+  - title: Reference 2
+    path: reference-2
+    type: panel
+    cards:
+      - type: custom:philips-airpurifier-card
+        entity: fan.study

@@ -1,0 +1,22 @@
+{
+  "card.name": "Philips Air Purifier Card",
+  "card.description": "Air quality ring with readings, filters and water for Philips air purifiers, humidifiers, heaters and fans. Needs the philips_airpurifier_coap integration. Unofficial, not affiliated with Philips.",
+  "error.entity": "Choose an entity: the option {option} is missing.",
+  "error.not_found": "Entity not found: {entity}",
+  "level.1": "Good",
+  "level.2": "Fair",
+  "level.3": "Poor",
+  "level.4": "Very poor",
+  "ring.label": "{name}, {state}",
+  "ring.air_quality": "air quality {level}",
+  "reading.temperature": "Temperature",
+  "reading.humidity": "Humidity",
+  "reading.target_temperature": "Target temperature",
+  "reading.target_humidity": "Target humidity",
+  "reading.speed": "Speed",
+  "maintenance.ok": "OK",
+  "maintenance.warning": "due soon",
+  "maintenance.alert": "due now",
+  "maintenance.unknown": "unknown",
+  "maintenance.label": "{name}: {value}, {state}"
+}
