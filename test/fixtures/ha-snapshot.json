@@ -1,0 +1,2221 @@
+{
+ "entities": {
+  "fan.study": {
+   "entity_id": "fan.study",
+   "device_id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "select.study_preferred_index": {
+   "entity_id": "select.study_preferred_index",
+   "device_id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "preferred_index",
+   "entity_category": "config",
+   "name": "Preferred index"
+  },
+  "sensor.study_indoor_allergen_index": {
+   "entity_id": "sensor.study_indoor_allergen_index",
+   "device_id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "indoor_allergen_index",
+   "name": "Indoor allergen index"
+  },
+  "sensor.study_pm2_5": {
+   "entity_id": "sensor.study_pm2_5",
+   "device_id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pm25",
+   "name": "PM2.5"
+  },
+  "sensor.study_rssi": {
+   "entity_id": "sensor.study_rssi",
+   "device_id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.study_nanoprotect_filter": {
+   "entity_id": "sensor.study_nanoprotect_filter",
+   "device_id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "nanoprotect_filter",
+   "entity_category": "diagnostic",
+   "name": "NanoProtect filter"
+  },
+  "binary_sensor.bedroom_water_tank": {
+   "entity_id": "binary_sensor.bedroom_water_tank",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "water_tank",
+   "entity_category": "diagnostic",
+   "name": "Water tank"
+  },
+  "fan.bedroom": {
+   "entity_id": "fan.bedroom",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "humidifier.bedroom": {
+   "entity_id": "humidifier.bedroom",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.bedroom_display_backlight": {
+   "entity_id": "light.bedroom_display_backlight",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "light.bedroom_light_brightness": {
+   "entity_id": "light.bedroom_light_brightness",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "light_brightness",
+   "entity_category": "config",
+   "name": "Light brightness"
+  },
+  "select.bedroom_preferred_index": {
+   "entity_id": "select.bedroom_preferred_index",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "preferred_index",
+   "entity_category": "config",
+   "name": "Preferred index"
+  },
+  "sensor.bedroom_indoor_allergen_index": {
+   "entity_id": "sensor.bedroom_indoor_allergen_index",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "indoor_allergen_index",
+   "name": "Indoor allergen index"
+  },
+  "sensor.bedroom_pm2_5": {
+   "entity_id": "sensor.bedroom_pm2_5",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pm25",
+   "name": "PM2.5"
+  },
+  "sensor.bedroom_humidity": {
+   "entity_id": "sensor.bedroom_humidity",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "humidity",
+   "name": "Humidity"
+  },
+  "sensor.bedroom_temperature": {
+   "entity_id": "sensor.bedroom_temperature",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "temperature",
+   "name": "Temperature"
+  },
+  "sensor.bedroom_water_level": {
+   "entity_id": "sensor.bedroom_water_level",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "water_level",
+   "entity_category": "diagnostic",
+   "name": "Water level"
+  },
+  "sensor.bedroom_rssi": {
+   "entity_id": "sensor.bedroom_rssi",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.bedroom_pre_filter": {
+   "entity_id": "sensor.bedroom_pre_filter",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pre_filter",
+   "entity_category": "diagnostic",
+   "name": "Pre-filter"
+  },
+  "sensor.bedroom_hepa_filter": {
+   "entity_id": "sensor.bedroom_hepa_filter",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "hepa_filter",
+   "entity_category": "diagnostic",
+   "name": "HEPA filter"
+  },
+  "sensor.bedroom_active_carbon_filter": {
+   "entity_id": "sensor.bedroom_active_carbon_filter",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "active_carbon_filter",
+   "entity_category": "diagnostic",
+   "name": "Active carbon filter"
+  },
+  "sensor.bedroom_wick": {
+   "entity_id": "sensor.bedroom_wick",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "wick",
+   "entity_category": "diagnostic",
+   "name": "Wick"
+  },
+  "switch.bedroom_child_lock": {
+   "entity_id": "switch.bedroom_child_lock",
+   "device_id": "f46f51195d1d42def0cec44f0099fb8d",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "child_lock",
+   "entity_category": "config",
+   "name": "Child lock"
+  },
+  "fan.living_room": {
+   "entity_id": "fan.living_room",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.living_room_display_backlight": {
+   "entity_id": "light.living_room_display_backlight",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "light.living_room_light_brightness": {
+   "entity_id": "light.living_room_light_brightness",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "light_brightness",
+   "entity_category": "config",
+   "name": "Light brightness"
+  },
+  "select.living_room_preferred_index": {
+   "entity_id": "select.living_room_preferred_index",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "preferred_index",
+   "entity_category": "config",
+   "name": "Preferred index"
+  },
+  "sensor.living_room_indoor_allergen_index": {
+   "entity_id": "sensor.living_room_indoor_allergen_index",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "indoor_allergen_index",
+   "name": "Indoor allergen index"
+  },
+  "sensor.living_room_pm2_5": {
+   "entity_id": "sensor.living_room_pm2_5",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pm25",
+   "name": "PM2.5"
+  },
+  "sensor.living_room_rssi": {
+   "entity_id": "sensor.living_room_rssi",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.living_room_pre_filter": {
+   "entity_id": "sensor.living_room_pre_filter",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pre_filter",
+   "entity_category": "diagnostic",
+   "name": "Pre-filter"
+  },
+  "sensor.living_room_hepa_filter": {
+   "entity_id": "sensor.living_room_hepa_filter",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "hepa_filter",
+   "entity_category": "diagnostic",
+   "name": "HEPA filter"
+  },
+  "sensor.living_room_active_carbon_filter": {
+   "entity_id": "sensor.living_room_active_carbon_filter",
+   "device_id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "active_carbon_filter",
+   "entity_category": "diagnostic",
+   "name": "Active carbon filter"
+  },
+  "binary_sensor.nursery_water_tank": {
+   "entity_id": "binary_sensor.nursery_water_tank",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "water_tank",
+   "entity_category": "diagnostic",
+   "name": "Water tank"
+  },
+  "fan.nursery": {
+   "entity_id": "fan.nursery",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "humidifier.nursery": {
+   "entity_id": "humidifier.nursery",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.nursery_display_backlight": {
+   "entity_id": "light.nursery_display_backlight",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "select.nursery_lamp_mode": {
+   "entity_id": "select.nursery_lamp_mode",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "lamp_mode",
+   "entity_category": "config",
+   "name": "Lamp mode"
+  },
+  "select.nursery_preferred_index": {
+   "entity_id": "select.nursery_preferred_index",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "preferred_index",
+   "entity_category": "config",
+   "name": "Preferred index"
+  },
+  "select.nursery_timer": {
+   "entity_id": "select.nursery_timer",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "timer",
+   "entity_category": "config",
+   "name": "Timer"
+  },
+  "sensor.nursery_indoor_allergen_index": {
+   "entity_id": "sensor.nursery_indoor_allergen_index",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "indoor_allergen_index",
+   "name": "Indoor allergen index"
+  },
+  "sensor.nursery_pm2_5": {
+   "entity_id": "sensor.nursery_pm2_5",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pm25",
+   "name": "PM2.5"
+  },
+  "sensor.nursery_humidity": {
+   "entity_id": "sensor.nursery_humidity",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "humidity",
+   "name": "Humidity"
+  },
+  "sensor.nursery_time_remaining": {
+   "entity_id": "sensor.nursery_time_remaining",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "time_remaining",
+   "name": "Time remaining"
+  },
+  "sensor.nursery_temperature": {
+   "entity_id": "sensor.nursery_temperature",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "temperature",
+   "name": "Temperature"
+  },
+  "sensor.nursery_rssi": {
+   "entity_id": "sensor.nursery_rssi",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.nursery_nanoprotect_filter": {
+   "entity_id": "sensor.nursery_nanoprotect_filter",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "nanoprotect_filter",
+   "entity_category": "diagnostic",
+   "name": "NanoProtect filter"
+  },
+  "sensor.nursery_pre_filter": {
+   "entity_id": "sensor.nursery_pre_filter",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pre_filter",
+   "entity_category": "diagnostic",
+   "name": "Pre-filter"
+  },
+  "switch.nursery_child_lock": {
+   "entity_id": "switch.nursery_child_lock",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "child_lock",
+   "entity_category": "config",
+   "name": "Child lock"
+  },
+  "switch.nursery_beep": {
+   "entity_id": "switch.nursery_beep",
+   "device_id": "1b25cea2dd928b716459ebe989ce3874",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "beep",
+   "entity_category": "config",
+   "name": "Beep"
+  },
+  "fan.kitchen": {
+   "entity_id": "fan.kitchen",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.kitchen_display_backlight": {
+   "entity_id": "light.kitchen_display_backlight",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "light.kitchen_light_brightness": {
+   "entity_id": "light.kitchen_light_brightness",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "light_brightness",
+   "entity_category": "config",
+   "name": "Light brightness"
+  },
+  "select.kitchen_preferred_index": {
+   "entity_id": "select.kitchen_preferred_index",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "preferred_index",
+   "entity_category": "config",
+   "name": "Preferred index"
+  },
+  "sensor.kitchen_indoor_allergen_index": {
+   "entity_id": "sensor.kitchen_indoor_allergen_index",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "indoor_allergen_index",
+   "name": "Indoor allergen index"
+  },
+  "sensor.kitchen_pm2_5": {
+   "entity_id": "sensor.kitchen_pm2_5",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pm25",
+   "name": "PM2.5"
+  },
+  "sensor.kitchen_total_volatile_organic_compounds": {
+   "entity_id": "sensor.kitchen_total_volatile_organic_compounds",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "total_volatile_organic_compounds",
+   "name": "Total volatile organic compounds"
+  },
+  "sensor.kitchen_rssi": {
+   "entity_id": "sensor.kitchen_rssi",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.kitchen_pre_filter": {
+   "entity_id": "sensor.kitchen_pre_filter",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pre_filter",
+   "entity_category": "diagnostic",
+   "name": "Pre-filter"
+  },
+  "sensor.kitchen_hepa_filter": {
+   "entity_id": "sensor.kitchen_hepa_filter",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "hepa_filter",
+   "entity_category": "diagnostic",
+   "name": "HEPA filter"
+  },
+  "sensor.kitchen_active_carbon_filter": {
+   "entity_id": "sensor.kitchen_active_carbon_filter",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "active_carbon_filter",
+   "entity_category": "diagnostic",
+   "name": "Active carbon filter"
+  },
+  "switch.kitchen_child_lock": {
+   "entity_id": "switch.kitchen_child_lock",
+   "device_id": "8869dabc7df89e0de8450e0030f626c6",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "child_lock",
+   "entity_category": "config",
+   "name": "Child lock"
+  },
+  "fan.office": {
+   "entity_id": "fan.office",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.office_display_backlight": {
+   "entity_id": "light.office_display_backlight",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "number.office": {
+   "entity_id": "number.office",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "oscillation",
+   "entity_category": "config"
+  },
+  "number.office_temperature": {
+   "entity_id": "number.office_temperature",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "target_temperature",
+   "entity_category": "config",
+   "name": "Temperature"
+  },
+  "select.office_preferred_index": {
+   "entity_id": "select.office_preferred_index",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "preferred_index",
+   "entity_category": "config",
+   "name": "Preferred index"
+  },
+  "select.office_function": {
+   "entity_id": "select.office_function",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "function",
+   "entity_category": "config",
+   "name": "Function"
+  },
+  "select.office_timer": {
+   "entity_id": "select.office_timer",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "timer",
+   "entity_category": "config",
+   "name": "Timer"
+  },
+  "sensor.office_indoor_allergen_index": {
+   "entity_id": "sensor.office_indoor_allergen_index",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "indoor_allergen_index",
+   "name": "Indoor allergen index"
+  },
+  "sensor.office_pm2_5": {
+   "entity_id": "sensor.office_pm2_5",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pm25",
+   "name": "PM2.5"
+  },
+  "sensor.office": {
+   "entity_id": "sensor.office",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "gas_level"
+  },
+  "sensor.office_humidity": {
+   "entity_id": "sensor.office_humidity",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "humidity",
+   "name": "Humidity"
+  },
+  "sensor.office_temperature": {
+   "entity_id": "sensor.office_temperature",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "temperature",
+   "name": "Temperature"
+  },
+  "sensor.office_rssi": {
+   "entity_id": "sensor.office_rssi",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.office_nanoprotect_filter": {
+   "entity_id": "sensor.office_nanoprotect_filter",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "nanoprotect_filter",
+   "entity_category": "diagnostic",
+   "name": "NanoProtect filter"
+  },
+  "sensor.office_pre_filter": {
+   "entity_id": "sensor.office_pre_filter",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pre_filter",
+   "entity_category": "diagnostic",
+   "name": "Pre-filter"
+  },
+  "switch.office_child_lock": {
+   "entity_id": "switch.office_child_lock",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "child_lock",
+   "entity_category": "config",
+   "name": "Child lock"
+  },
+  "switch.office_beep": {
+   "entity_id": "switch.office_beep",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "beep",
+   "entity_category": "config",
+   "name": "Beep"
+  },
+  "switch.office_standby_sensors": {
+   "entity_id": "switch.office_standby_sensors",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "standby_sensors",
+   "name": "Standby sensors"
+  },
+  "switch.office_auto_plus": {
+   "entity_id": "switch.office_auto_plus",
+   "device_id": "9ed83c6ab4c079537538896c36097d12",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "auto_plus",
+   "name": "Auto plus"
+  },
+  "fan.hallway": {
+   "entity_id": "fan.hallway",
+   "device_id": "7900f33ff77e165c54e6847ce98ff4d5",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "select.hallway_timer": {
+   "entity_id": "select.hallway_timer",
+   "device_id": "7900f33ff77e165c54e6847ce98ff4d5",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "timer",
+   "entity_category": "config",
+   "name": "Timer"
+  },
+  "sensor.hallway_rssi": {
+   "entity_id": "sensor.hallway_rssi",
+   "device_id": "7900f33ff77e165c54e6847ce98ff4d5",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "switch.hallway_beep": {
+   "entity_id": "switch.hallway_beep",
+   "device_id": "7900f33ff77e165c54e6847ce98ff4d5",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "beep",
+   "entity_category": "config",
+   "name": "Beep"
+  },
+  "climate.workshop": {
+   "entity_id": "climate.workshop",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "fan.workshop": {
+   "entity_id": "fan.workshop",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.workshop_display_backlight": {
+   "entity_id": "light.workshop_display_backlight",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "number.workshop_temperature": {
+   "entity_id": "number.workshop_temperature",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "target_temperature",
+   "entity_category": "config",
+   "name": "Temperature"
+  },
+  "select.workshop_timer": {
+   "entity_id": "select.workshop_timer",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "timer",
+   "entity_category": "config",
+   "name": "Timer"
+  },
+  "sensor.workshop_temperature": {
+   "entity_id": "sensor.workshop_temperature",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "temperature",
+   "name": "Temperature"
+  },
+  "sensor.workshop_rssi": {
+   "entity_id": "sensor.workshop_rssi",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "switch.workshop_beep": {
+   "entity_id": "switch.workshop_beep",
+   "device_id": "65d271cb0ca150984af9d03a25b8df45",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "beep",
+   "entity_category": "config",
+   "name": "Beep"
+  },
+  "binary_sensor.guestroom_water_tank": {
+   "entity_id": "binary_sensor.guestroom_water_tank",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "water_tank",
+   "entity_category": "diagnostic",
+   "name": "Water tank"
+  },
+  "humidifier.guestroom": {
+   "entity_id": "humidifier.guestroom",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pap"
+  },
+  "light.guestroom_display_backlight": {
+   "entity_id": "light.guestroom_display_backlight",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "display_backlight",
+   "entity_category": "config",
+   "name": "Display backlight"
+  },
+  "select.guestroom_lamp_mode": {
+   "entity_id": "select.guestroom_lamp_mode",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "lamp_mode",
+   "entity_category": "config",
+   "name": "Lamp mode"
+  },
+  "select.guestroom_ambient_light_mode": {
+   "entity_id": "select.guestroom_ambient_light_mode",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "ambient_light_mode",
+   "entity_category": "config",
+   "name": "Ambient light mode"
+  },
+  "select.guestroom_timer": {
+   "entity_id": "select.guestroom_timer",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "timer",
+   "entity_category": "config",
+   "name": "Timer"
+  },
+  "sensor.guestroom_humidity": {
+   "entity_id": "sensor.guestroom_humidity",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "humidity",
+   "name": "Humidity"
+  },
+  "sensor.guestroom_time_remaining": {
+   "entity_id": "sensor.guestroom_time_remaining",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "time_remaining",
+   "name": "Time remaining"
+  },
+  "sensor.guestroom_temperature": {
+   "entity_id": "sensor.guestroom_temperature",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "temperature",
+   "name": "Temperature"
+  },
+  "sensor.guestroom_rssi": {
+   "entity_id": "sensor.guestroom_rssi",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic",
+   "name": "RSSI"
+  },
+  "sensor.guestroom_pre_filter": {
+   "entity_id": "sensor.guestroom_pre_filter",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "pre_filter",
+   "entity_category": "diagnostic",
+   "name": "Pre-filter"
+  },
+  "switch.guestroom_beep": {
+   "entity_id": "switch.guestroom_beep",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "beep",
+   "entity_category": "config",
+   "name": "Beep"
+  },
+  "switch.guestroom_standby_sensors": {
+   "entity_id": "switch.guestroom_standby_sensors",
+   "device_id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "platform": "philips_airpurifier_coap",
+   "translation_key": "standby_sensors",
+   "name": "Standby sensors"
+  }
+ },
+ "devices": {
+  "8e39ad53ee284c949b0b9c8d01d3ccaf": {
+   "id": "8e39ad53ee284c949b0b9c8d01d3ccaf",
+   "name": "Study",
+   "name_by_user": null,
+   "model": "AC0850/11",
+   "manufacturer": "Philips"
+  },
+  "f46f51195d1d42def0cec44f0099fb8d": {
+   "id": "f46f51195d1d42def0cec44f0099fb8d",
+   "name": "Bedroom",
+   "name_by_user": null,
+   "model": "AC2729/10",
+   "manufacturer": "Philips"
+  },
+  "66a1f15e723fd6cc6750d77e28cfb89a": {
+   "id": "66a1f15e723fd6cc6750d77e28cfb89a",
+   "name": "Living room",
+   "name_by_user": null,
+   "model": "AC2889/10",
+   "manufacturer": "Philips"
+  },
+  "1b25cea2dd928b716459ebe989ce3874": {
+   "id": "1b25cea2dd928b716459ebe989ce3874",
+   "name": "Nursery",
+   "name_by_user": null,
+   "model": "AC3420/10",
+   "manufacturer": "Philips"
+  },
+  "8869dabc7df89e0de8450e0030f626c6": {
+   "id": "8869dabc7df89e0de8450e0030f626c6",
+   "name": "Kitchen",
+   "name_by_user": null,
+   "model": "AC3858/51",
+   "manufacturer": "Philips"
+  },
+  "9ed83c6ab4c079537538896c36097d12": {
+   "id": "9ed83c6ab4c079537538896c36097d12",
+   "name": "Office",
+   "name_by_user": null,
+   "model": "AMF870/15",
+   "manufacturer": "Philips"
+  },
+  "7900f33ff77e165c54e6847ce98ff4d5": {
+   "id": "7900f33ff77e165c54e6847ce98ff4d5",
+   "name": "Hallway",
+   "name_by_user": null,
+   "model": "CX3550/01",
+   "manufacturer": "Philips"
+  },
+  "65d271cb0ca150984af9d03a25b8df45": {
+   "id": "65d271cb0ca150984af9d03a25b8df45",
+   "name": "Workshop",
+   "name_by_user": null,
+   "model": "CX5120/11",
+   "manufacturer": "Philips"
+  },
+  "683a81fdab3df6d853a5d6342c5d8be1": {
+   "id": "683a81fdab3df6d853a5d6342c5d8be1",
+   "name": "Guestroom",
+   "name_by_user": null,
+   "model": "HU1509/00",
+   "manufacturer": "Philips"
+  }
+ },
+ "states": {
+  "fan.living_room": {
+   "entity_id": "fan.living_room",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "allergen",
+     "bacteria",
+     "sleep",
+     "speed_1",
+     "speed_2",
+     "speed_3",
+     "turbo"
+    ],
+    "percentage": null,
+    "percentage_step": 20,
+    "preset_mode": "allergen",
+    "name": "Living room",
+    "type": "AC2889",
+    "model_id": "AC2889/10",
+    "product_id": "000000000000000000000000000000a2",
+    "device_id": "00000000000000000000000000000002",
+    "software_version": "1.0.7",
+    "wifi_version": "AWS_Philips_AIR@91.1",
+    "error_code": 0,
+    "preferred_index": "indoor_allergen_index",
+    "runtime": "0:09:30",
+    "icon": "pap:allergen_mode",
+    "friendly_name": "Living room",
+    "supported_features": 57
+   }
+  },
+  "light.living_room_display_backlight": {
+   "entity_id": "light.living_room_display_backlight",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "onoff"
+    ],
+    "color_mode": "onoff",
+    "friendly_name": "Living room Display backlight",
+    "supported_features": 0
+   }
+  },
+  "light.living_room_light_brightness": {
+   "entity_id": "light.living_room_light_brightness",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 255,
+    "friendly_name": "Living room Light brightness",
+    "supported_features": 0
+   }
+  },
+  "select.living_room_preferred_index": {
+   "entity_id": "select.living_room_preferred_index",
+   "state": "indoor_allergen_index",
+   "attributes": {
+    "options": [
+     "indoor_allergen_index",
+     "pm25"
+    ],
+    "friendly_name": "Living room Preferred index"
+   }
+  },
+  "sensor.living_room_indoor_allergen_index": {
+   "entity_id": "sensor.living_room_indoor_allergen_index",
+   "state": "3",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "Living room Indoor allergen index"
+   }
+  },
+  "sensor.living_room_pm2_5": {
+   "entity_id": "sensor.living_room_pm2_5",
+   "state": "11",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Living room PM2.5"
+   }
+  },
+  "sensor.living_room_rssi": {
+   "entity_id": "sensor.living_room_rssi",
+   "state": "-50",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Living room RSSI"
+   }
+  },
+  "sensor.living_room_pre_filter": {
+   "entity_id": "sensor.living_room_pre_filter",
+   "state": "360",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "h",
+    "icon": "mdi:dots-grid",
+    "friendly_name": "Living room Pre-filter"
+   }
+  },
+  "sensor.living_room_hepa_filter": {
+   "entity_id": "sensor.living_room_hepa_filter",
+   "state": "391",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "A3",
+    "unit_of_measurement": "h",
+    "icon": "mdi:dots-grid",
+    "friendly_name": "Living room HEPA filter"
+   }
+  },
+  "sensor.living_room_active_carbon_filter": {
+   "entity_id": "sensor.living_room_active_carbon_filter",
+   "state": "391",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "C7",
+    "unit_of_measurement": "h",
+    "icon": "mdi:dots-grid",
+    "friendly_name": "Living room Active carbon filter"
+   }
+  },
+  "binary_sensor.bedroom_water_tank": {
+   "entity_id": "binary_sensor.bedroom_water_tank",
+   "state": "off",
+   "attributes": {
+    "device_class": "moisture",
+    "friendly_name": "Bedroom Water tank"
+   }
+  },
+  "fan.bedroom": {
+   "entity_id": "fan.bedroom",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "allergen",
+     "night",
+     "speed_1",
+     "speed_2",
+     "speed_3",
+     "turbo"
+    ],
+    "percentage": null,
+    "percentage_step": 20,
+    "preset_mode": "auto",
+    "name": "Bedroom",
+    "type": "AC2729",
+    "model_id": "AC2729/10",
+    "product_id": "000000000000000000000000000000a1",
+    "device_id": "00000000000000000000000000000001",
+    "software_version": "0.2.1",
+    "wifi_version": "AWS_Philips_AIR@91.1",
+    "error_code": 49579,
+    "preferred_index": "pm25",
+    "runtime": "29 days, 3:56:13",
+    "icon": "pap:auto_mode_button",
+    "friendly_name": "Bedroom",
+    "supported_features": 57
+   }
+  },
+  "humidifier.bedroom": {
+   "entity_id": "humidifier.bedroom",
+   "state": "on",
+   "attributes": {
+    "min_humidity": 40,
+    "max_humidity": 70,
+    "available_modes": [
+     "purification",
+     "purification_humidification"
+    ],
+    "action": "idle",
+    "current_humidity": 46,
+    "humidity": 50,
+    "mode": "purification",
+    "device_class": "humidifier",
+    "friendly_name": "Bedroom",
+    "supported_features": 1
+   }
+  },
+  "light.bedroom_display_backlight": {
+   "entity_id": "light.bedroom_display_backlight",
+   "state": "off",
+   "attributes": {
+    "supported_color_modes": [
+     "onoff"
+    ],
+    "color_mode": null,
+    "friendly_name": "Bedroom Display backlight",
+    "supported_features": 0
+   }
+  },
+  "light.bedroom_light_brightness": {
+   "entity_id": "light.bedroom_light_brightness",
+   "state": "off",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": null,
+    "brightness": null,
+    "friendly_name": "Bedroom Light brightness",
+    "supported_features": 0
+   }
+  },
+  "select.bedroom_preferred_index": {
+   "entity_id": "select.bedroom_preferred_index",
+   "state": "pm25",
+   "attributes": {
+    "options": [
+     "indoor_allergen_index",
+     "pm25"
+    ],
+    "friendly_name": "Bedroom Preferred index"
+   }
+  },
+  "sensor.bedroom_indoor_allergen_index": {
+   "entity_id": "sensor.bedroom_indoor_allergen_index",
+   "state": "4",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "Bedroom Indoor allergen index"
+   }
+  },
+  "sensor.bedroom_pm2_5": {
+   "entity_id": "sensor.bedroom_pm2_5",
+   "state": "18",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Bedroom PM2.5"
+   }
+  },
+  "sensor.bedroom_humidity": {
+   "entity_id": "sensor.bedroom_humidity",
+   "state": "46",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Bedroom Humidity"
+   }
+  },
+  "sensor.bedroom_temperature": {
+   "entity_id": "sensor.bedroom_temperature",
+   "state": "24",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "icon": "mdi:thermometer-high",
+    "friendly_name": "Bedroom Temperature"
+   }
+  },
+  "sensor.bedroom_water_level": {
+   "entity_id": "sensor.bedroom_water_level",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "icon": "pap:water_refill",
+    "friendly_name": "Bedroom Water level"
+   }
+  },
+  "sensor.bedroom_rssi": {
+   "entity_id": "sensor.bedroom_rssi",
+   "state": "-72",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-1",
+    "friendly_name": "Bedroom RSSI"
+   }
+  },
+  "sensor.bedroom_pre_filter": {
+   "entity_id": "sensor.bedroom_pre_filter",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "h",
+    "icon": "pap:filter_replacement",
+    "friendly_name": "Bedroom Pre-filter"
+   }
+  },
+  "sensor.bedroom_hepa_filter": {
+   "entity_id": "sensor.bedroom_hepa_filter",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "A3",
+    "unit_of_measurement": "h",
+    "icon": "pap:filter_replacement",
+    "friendly_name": "Bedroom HEPA filter"
+   }
+  },
+  "sensor.bedroom_active_carbon_filter": {
+   "entity_id": "sensor.bedroom_active_carbon_filter",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "C7",
+    "unit_of_measurement": "h",
+    "icon": "pap:filter_replacement",
+    "friendly_name": "Bedroom Active carbon filter"
+   }
+  },
+  "sensor.bedroom_wick": {
+   "entity_id": "sensor.bedroom_wick",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "h",
+    "icon": "pap:prefilter_wick_cleaning",
+    "friendly_name": "Bedroom Wick"
+   }
+  },
+  "switch.bedroom_child_lock": {
+   "entity_id": "switch.bedroom_child_lock",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom Child lock"
+   }
+  },
+  "fan.office": {
+   "entity_id": "fan.office",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "sleep",
+     "turbo"
+    ],
+    "percentage": 40,
+    "percentage_step": 10,
+    "preset_mode": null,
+    "name": "Office",
+    "model_id": "AMF870/15",
+    "product_id": "000000000000000000000000000000ad",
+    "device_id": "0000000000000000000000000000000d",
+    "software_version": "0.8.9",
+    "wifi_version": "AWS_Philips_AIR_Combo@1.2",
+    "error_code": 0,
+    "preferred_index": "indoor_allergen_index",
+    "runtime": "0:43:25",
+    "icon": "pap:fan_speed_button",
+    "friendly_name": "Office",
+    "supported_features": 57
+   }
+  },
+  "light.office_display_backlight": {
+   "entity_id": "light.office_display_backlight",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 255,
+    "friendly_name": "Office Display backlight",
+    "supported_features": 0
+   }
+  },
+  "number.office": {
+   "entity_id": "number.office",
+   "state": "350",
+   "attributes": {
+    "min": 0,
+    "max": 350,
+    "step": 5,
+    "mode": "slider",
+    "unit_of_measurement": "°",
+    "friendly_name": "Office"
+   }
+  },
+  "number.office_temperature": {
+   "entity_id": "number.office_temperature",
+   "state": "13",
+   "attributes": {
+    "min": 1,
+    "max": 37,
+    "step": 1,
+    "mode": "slider",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Office Temperature"
+   }
+  },
+  "select.office_preferred_index": {
+   "entity_id": "select.office_preferred_index",
+   "state": "indoor_allergen_index",
+   "attributes": {
+    "options": [
+     "indoor_allergen_index",
+     "pm25",
+     "gas_level"
+    ],
+    "friendly_name": "Office Preferred index"
+   }
+  },
+  "select.office_function": {
+   "entity_id": "select.office_function",
+   "state": "fan",
+   "attributes": {
+    "options": [
+     "fan",
+     "circulation",
+     "heating"
+    ],
+    "friendly_name": "Office Function"
+   }
+  },
+  "select.office_timer": {
+   "entity_id": "select.office_timer",
+   "state": "Off",
+   "attributes": {
+    "options": [
+     "Off",
+     "30min",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h",
+     "9h",
+     "10h",
+     "11h",
+     "12h"
+    ],
+    "friendly_name": "Office Timer"
+   }
+  },
+  "sensor.office_indoor_allergen_index": {
+   "entity_id": "sensor.office_indoor_allergen_index",
+   "state": "1",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "Office Indoor allergen index"
+   }
+  },
+  "sensor.office_pm2_5": {
+   "entity_id": "sensor.office_pm2_5",
+   "state": "3",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Office PM2.5"
+   }
+  },
+  "sensor.office": {
+   "entity_id": "sensor.office",
+   "state": "1",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "L",
+    "friendly_name": "Office"
+   }
+  },
+  "sensor.office_humidity": {
+   "entity_id": "sensor.office_humidity",
+   "state": "42",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Office Humidity"
+   }
+  },
+  "sensor.office_temperature": {
+   "entity_id": "sensor.office_temperature",
+   "state": "23.6",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "icon": "mdi:thermometer-high",
+    "friendly_name": "Office Temperature"
+   }
+  },
+  "sensor.office_rssi": {
+   "entity_id": "sensor.office_rssi",
+   "state": "-50",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Office RSSI"
+   }
+  },
+  "sensor.office_nanoprotect_filter": {
+   "entity_id": "sensor.office_nanoprotect_filter",
+   "state": "100",
+   "attributes": {
+    "state_class": "measurement",
+    "total": 14400,
+    "time_remaining": "14400",
+    "unit_of_measurement": "%",
+    "icon": "pap:nanoprotect_filter",
+    "friendly_name": "Office NanoProtect filter"
+   }
+  },
+  "sensor.office_pre_filter": {
+   "entity_id": "sensor.office_pre_filter",
+   "state": "100",
+   "attributes": {
+    "state_class": "measurement",
+    "total": 720,
+    "time_remaining": "720",
+    "unit_of_measurement": "%",
+    "icon": "pap:nanoprotect_filter",
+    "friendly_name": "Office Pre-filter"
+   }
+  },
+  "switch.office_child_lock": {
+   "entity_id": "switch.office_child_lock",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Office Child lock"
+   }
+  },
+  "switch.office_beep": {
+   "entity_id": "switch.office_beep",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Office Beep"
+   }
+  },
+  "switch.office_standby_sensors": {
+   "entity_id": "switch.office_standby_sensors",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Office Standby sensors"
+   }
+  },
+  "switch.office_auto_plus": {
+   "entity_id": "switch.office_auto_plus",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Office Auto plus"
+   }
+  },
+  "binary_sensor.nursery_water_tank": {
+   "entity_id": "binary_sensor.nursery_water_tank",
+   "state": "on",
+   "attributes": {
+    "device_class": "moisture",
+    "friendly_name": "Nursery Water tank"
+   }
+  },
+  "fan.nursery": {
+   "entity_id": "fan.nursery",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "turbo",
+     "medium",
+     "sleep"
+    ],
+    "percentage": null,
+    "percentage_step": 20,
+    "preset_mode": "sleep",
+    "name": "Nursery",
+    "model_id": "AC3420/10",
+    "product_id": "000000000000000000000000000000ac",
+    "device_id": "0000000000000000000000000000000c",
+    "software_version": "0.2.1",
+    "wifi_version": "AWS_Philips_AIR_Combo@3.0",
+    "error_code": 0,
+    "preferred_index": "pm25",
+    "runtime": "0:29:34",
+    "icon": "pap:sleep_mode",
+    "friendly_name": "Nursery",
+    "supported_features": 57
+   }
+  },
+  "humidifier.nursery": {
+   "entity_id": "humidifier.nursery",
+   "state": "on",
+   "attributes": {
+    "min_humidity": 40,
+    "max_humidity": 70,
+    "action": "humidifying",
+    "current_humidity": 54,
+    "humidity": 60,
+    "device_class": "humidifier",
+    "friendly_name": "Nursery",
+    "supported_features": 0
+   }
+  },
+  "light.nursery_display_backlight": {
+   "entity_id": "light.nursery_display_backlight",
+   "state": "off",
+   "attributes": {
+    "effect_list": [
+     "auto"
+    ],
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "effect": null,
+    "color_mode": null,
+    "brightness": null,
+    "friendly_name": "Nursery Display backlight",
+    "supported_features": 4
+   }
+  },
+  "select.nursery_lamp_mode": {
+   "entity_id": "select.nursery_lamp_mode",
+   "state": "off",
+   "attributes": {
+    "options": [
+     "off",
+     "air_quality",
+     "ambient_light_mode"
+    ],
+    "friendly_name": "Nursery Lamp mode"
+   }
+  },
+  "select.nursery_preferred_index": {
+   "entity_id": "select.nursery_preferred_index",
+   "state": "pm25",
+   "attributes": {
+    "options": [
+     "indoor_allergen_index",
+     "pm25",
+     "gas_level"
+    ],
+    "friendly_name": "Nursery Preferred index"
+   }
+  },
+  "select.nursery_timer": {
+   "entity_id": "select.nursery_timer",
+   "state": "Off",
+   "attributes": {
+    "options": [
+     "Off",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h",
+     "9h",
+     "10h",
+     "11h",
+     "12h"
+    ],
+    "friendly_name": "Nursery Timer"
+   }
+  },
+  "sensor.nursery_indoor_allergen_index": {
+   "entity_id": "sensor.nursery_indoor_allergen_index",
+   "state": "1",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "Nursery Indoor allergen index"
+   }
+  },
+  "sensor.nursery_pm2_5": {
+   "entity_id": "sensor.nursery_pm2_5",
+   "state": "1",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Nursery PM2.5"
+   }
+  },
+  "sensor.nursery_humidity": {
+   "entity_id": "sensor.nursery_humidity",
+   "state": "54",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Nursery Humidity"
+   }
+  },
+  "sensor.nursery_time_remaining": {
+   "entity_id": "sensor.nursery_time_remaining",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "friendly_name": "Nursery Time remaining"
+   }
+  },
+  "sensor.nursery_temperature": {
+   "entity_id": "sensor.nursery_temperature",
+   "state": "18.7",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "icon": "mdi:thermometer",
+    "friendly_name": "Nursery Temperature"
+   }
+  },
+  "sensor.nursery_rssi": {
+   "entity_id": "sensor.nursery_rssi",
+   "state": "-47",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Nursery RSSI"
+   }
+  },
+  "sensor.nursery_nanoprotect_filter": {
+   "entity_id": "sensor.nursery_nanoprotect_filter",
+   "state": "100",
+   "attributes": {
+    "state_class": "measurement",
+    "total": 9600,
+    "time_remaining": "9600",
+    "unit_of_measurement": "%",
+    "icon": "pap:nanoprotect_filter",
+    "friendly_name": "Nursery NanoProtect filter"
+   }
+  },
+  "sensor.nursery_pre_filter": {
+   "entity_id": "sensor.nursery_pre_filter",
+   "state": "100",
+   "attributes": {
+    "state_class": "measurement",
+    "total": 720,
+    "time_remaining": "720",
+    "unit_of_measurement": "%",
+    "icon": "pap:nanoprotect_filter",
+    "friendly_name": "Nursery Pre-filter"
+   }
+  },
+  "switch.nursery_child_lock": {
+   "entity_id": "switch.nursery_child_lock",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Nursery Child lock"
+   }
+  },
+  "switch.nursery_beep": {
+   "entity_id": "switch.nursery_beep",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Nursery Beep"
+   }
+  },
+  "fan.hallway": {
+   "entity_id": "fan.hallway",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "speed_1",
+     "speed_2",
+     "speed_3",
+     "natural",
+     "sleep"
+    ],
+    "oscillating": true,
+    "percentage": 33,
+    "percentage_step": 33.333333333333336,
+    "preset_mode": "speed_1",
+    "name": "Hallway",
+    "model_id": "CX3550/01",
+    "product_id": "000000000000000000000000000000af",
+    "device_id": "0000000000000000000000000000000f",
+    "software_version": "0.1.4",
+    "wifi_version": "AWS_Philips_AIR_Combo@2.5",
+    "runtime": "2:23:38",
+    "icon": "pap:speed_1",
+    "friendly_name": "Hallway",
+    "supported_features": 59
+   }
+  },
+  "select.hallway_timer": {
+   "entity_id": "select.hallway_timer",
+   "state": "Off",
+   "attributes": {
+    "options": [
+     "Off",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h",
+     "9h",
+     "10h",
+     "11h",
+     "12h"
+    ],
+    "friendly_name": "Hallway Timer"
+   }
+  },
+  "sensor.hallway_rssi": {
+   "entity_id": "sensor.hallway_rssi",
+   "state": "-35",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Hallway RSSI"
+   }
+  },
+  "switch.hallway_beep": {
+   "entity_id": "switch.hallway_beep",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Hallway Beep"
+   }
+  },
+  "fan.study": {
+   "entity_id": "fan.study",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "turbo",
+     "sleep"
+    ],
+    "percentage": null,
+    "percentage_step": 50,
+    "preset_mode": "auto",
+    "name": "Study",
+    "model_id": "AC0850/11",
+    "product_id": "000000000000000000000000000000a3",
+    "device_id": "00000000000000000000000000000003",
+    "software_version": "1.1.1",
+    "wifi_version": "AWS_Philips_AIR@91.1",
+    "language": "English",
+    "preferred_index": "pm25",
+    "runtime": "41 days, 19:25:46",
+    "icon": "pap:auto_mode_button",
+    "friendly_name": "Study",
+    "supported_features": 57
+   }
+  },
+  "select.study_preferred_index": {
+   "entity_id": "select.study_preferred_index",
+   "state": "pm25",
+   "attributes": {
+    "options": [
+     "indoor_allergen_index",
+     "pm25"
+    ],
+    "friendly_name": "Study Preferred index"
+   }
+  },
+  "sensor.study_indoor_allergen_index": {
+   "entity_id": "sensor.study_indoor_allergen_index",
+   "state": "4",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "Study Indoor allergen index"
+   }
+  },
+  "sensor.study_pm2_5": {
+   "entity_id": "sensor.study_pm2_5",
+   "state": "13",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Study PM2.5"
+   }
+  },
+  "sensor.study_rssi": {
+   "entity_id": "sensor.study_rssi",
+   "state": "-47",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Study RSSI"
+   }
+  },
+  "sensor.study_nanoprotect_filter": {
+   "entity_id": "sensor.study_nanoprotect_filter",
+   "state": "69",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "A3",
+    "total": 4800,
+    "time_remaining": "3305",
+    "unit_of_measurement": "%",
+    "icon": "pap:nanoprotect_filter",
+    "friendly_name": "Study NanoProtect filter"
+   }
+  },
+  "binary_sensor.guestroom_water_tank": {
+   "entity_id": "binary_sensor.guestroom_water_tank",
+   "state": "on",
+   "attributes": {
+    "device_class": "moisture",
+    "friendly_name": "Guestroom Water tank"
+   }
+  },
+  "humidifier.guestroom": {
+   "entity_id": "humidifier.guestroom",
+   "state": "on",
+   "attributes": {
+    "min_humidity": 30,
+    "max_humidity": 70,
+    "available_modes": [
+     "auto",
+     "sleep",
+     "medium",
+     "high"
+    ],
+    "action": "humidifying",
+    "current_humidity": 49,
+    "humidity": 50,
+    "mode": "auto",
+    "device_class": "humidifier",
+    "friendly_name": "Guestroom",
+    "supported_features": 1
+   }
+  },
+  "light.guestroom_display_backlight": {
+   "entity_id": "light.guestroom_display_backlight",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 128,
+    "friendly_name": "Guestroom Display backlight",
+    "supported_features": 0
+   }
+  },
+  "select.guestroom_lamp_mode": {
+   "entity_id": "select.guestroom_lamp_mode",
+   "state": "humidity",
+   "attributes": {
+    "options": [
+     "off",
+     "humidity",
+     "ambient_light_mode"
+    ],
+    "friendly_name": "Guestroom Lamp mode"
+   }
+  },
+  "select.guestroom_ambient_light_mode": {
+   "entity_id": "select.guestroom_ambient_light_mode",
+   "state": "unknown",
+   "attributes": {
+    "options": [
+     "warm",
+     "dawn",
+     "calm",
+     "breath"
+    ],
+    "friendly_name": "Guestroom Ambient light mode"
+   }
+  },
+  "select.guestroom_timer": {
+   "entity_id": "select.guestroom_timer",
+   "state": "Off",
+   "attributes": {
+    "options": [
+     "Off",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h",
+     "9h",
+     "10h",
+     "11h",
+     "12h"
+    ],
+    "friendly_name": "Guestroom Timer"
+   }
+  },
+  "sensor.guestroom_humidity": {
+   "entity_id": "sensor.guestroom_humidity",
+   "state": "49",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Guestroom Humidity"
+   }
+  },
+  "sensor.guestroom_time_remaining": {
+   "entity_id": "sensor.guestroom_time_remaining",
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "friendly_name": "Guestroom Time remaining"
+   }
+  },
+  "sensor.guestroom_temperature": {
+   "entity_id": "sensor.guestroom_temperature",
+   "state": "19.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "icon": "mdi:thermometer",
+    "friendly_name": "Guestroom Temperature"
+   }
+  },
+  "sensor.guestroom_rssi": {
+   "entity_id": "sensor.guestroom_rssi",
+   "state": "-55",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Guestroom RSSI"
+   }
+  },
+  "sensor.guestroom_pre_filter": {
+   "entity_id": "sensor.guestroom_pre_filter",
+   "state": "87",
+   "attributes": {
+    "state_class": "measurement",
+    "total": 180,
+    "time_remaining": "156",
+    "unit_of_measurement": "%",
+    "icon": "pap:nanoprotect_filter",
+    "friendly_name": "Guestroom Pre-filter"
+   }
+  },
+  "switch.guestroom_beep": {
+   "entity_id": "switch.guestroom_beep",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Guestroom Beep"
+   }
+  },
+  "switch.guestroom_standby_sensors": {
+   "entity_id": "switch.guestroom_standby_sensors",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Guestroom Standby sensors"
+   }
+  },
+  "fan.kitchen": {
+   "entity_id": "fan.kitchen",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "sleep",
+     "sleep_allergy",
+     "speed_1",
+     "speed_2",
+     "turbo"
+    ],
+    "percentage": 100,
+    "percentage_step": 25,
+    "preset_mode": "turbo",
+    "name": "Kitchen",
+    "type": "AC3858",
+    "model_id": "AC3858/51",
+    "product_id": "000000000000000000000000000000ab",
+    "device_id": "0000000000000000000000000000000b",
+    "device_version": "4.1.8",
+    "software_version": "Ms4418",
+    "wifi_version": "AWS_Philips_AIR@75.3",
+    "error_code": 0,
+    "language": "EN",
+    "preferred_index": "pm25",
+    "runtime": "1 day, 4:44:54",
+    "icon": "pap:speed_3",
+    "friendly_name": "Kitchen",
+    "supported_features": 57
+   }
+  },
+  "light.kitchen_display_backlight": {
+   "entity_id": "light.kitchen_display_backlight",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "onoff"
+    ],
+    "color_mode": "onoff",
+    "friendly_name": "Kitchen Display backlight",
+    "supported_features": 0
+   }
+  },
+  "light.kitchen_light_brightness": {
+   "entity_id": "light.kitchen_light_brightness",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 255,
+    "friendly_name": "Kitchen Light brightness",
+    "supported_features": 0
+   }
+  },
+  "select.kitchen_preferred_index": {
+   "entity_id": "select.kitchen_preferred_index",
+   "state": "pm25",
+   "attributes": {
+    "options": [
+     "indoor_allergen_index",
+     "pm25",
+     "gas_level"
+    ],
+    "friendly_name": "Kitchen Preferred index"
+   }
+  },
+  "sensor.kitchen_indoor_allergen_index": {
+   "entity_id": "sensor.kitchen_indoor_allergen_index",
+   "state": "1",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "Kitchen Indoor allergen index"
+   }
+  },
+  "sensor.kitchen_pm2_5": {
+   "entity_id": "sensor.kitchen_pm2_5",
+   "state": "1",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Kitchen PM2.5"
+   }
+  },
+  "sensor.kitchen_total_volatile_organic_compounds": {
+   "entity_id": "sensor.kitchen_total_volatile_organic_compounds",
+   "state": "4",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "L",
+    "friendly_name": "Kitchen Total volatile organic compounds"
+   }
+  },
+  "sensor.kitchen_rssi": {
+   "entity_id": "sensor.kitchen_rssi",
+   "state": "-41",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Kitchen RSSI"
+   }
+  },
+  "sensor.kitchen_pre_filter": {
+   "entity_id": "sensor.kitchen_pre_filter",
+   "state": "82",
+   "attributes": {
+    "state_class": "measurement",
+    "total": 720,
+    "time_remaining": "590",
+    "unit_of_measurement": "%",
+    "icon": "mdi:dots-grid",
+    "friendly_name": "Kitchen Pre-filter"
+   }
+  },
+  "sensor.kitchen_hepa_filter": {
+   "entity_id": "sensor.kitchen_hepa_filter",
+   "state": "100",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "A3",
+    "total": 4800,
+    "time_remaining": "4800",
+    "unit_of_measurement": "%",
+    "icon": "mdi:dots-grid",
+    "friendly_name": "Kitchen HEPA filter"
+   }
+  },
+  "sensor.kitchen_active_carbon_filter": {
+   "entity_id": "sensor.kitchen_active_carbon_filter",
+   "state": "100",
+   "attributes": {
+    "state_class": "measurement",
+    "type": "none",
+    "total": 65535,
+    "time_remaining": "65535",
+    "unit_of_measurement": "%",
+    "icon": "mdi:dots-grid",
+    "friendly_name": "Kitchen Active carbon filter"
+   }
+  },
+  "switch.kitchen_child_lock": {
+   "entity_id": "switch.kitchen_child_lock",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Kitchen Child lock"
+   }
+  },
+  "climate.workshop": {
+   "entity_id": "climate.workshop",
+   "state": "heat",
+   "attributes": {
+    "hvac_modes": [
+     "off",
+     "heat",
+     "auto",
+     "fan_only"
+    ],
+    "temperature_unit": "°C",
+    "min_temp": 1,
+    "max_temp": 37,
+    "target_temp_step": 1,
+    "preset_modes": [
+     "auto",
+     "ventilation",
+     "low",
+     "high"
+    ],
+    "swing_modes": [
+     "on",
+     "off"
+    ],
+    "current_temperature": null,
+    "temperature": 37,
+    "hvac_action": "heating",
+    "preset_mode": "low",
+    "swing_mode": "on",
+    "friendly_name": "Workshop",
+    "supported_features": 433
+   }
+  },
+  "fan.workshop": {
+   "entity_id": "fan.workshop",
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "ventilation",
+     "low",
+     "high"
+    ],
+    "oscillating": true,
+    "percentage": 50,
+    "percentage_step": 50,
+    "preset_mode": "low",
+    "name": "Workshop",
+    "model_id": "CX5120/11",
+    "product_id": "000000000000000000000000000000ae",
+    "device_id": "0000000000000000000000000000000e",
+    "software_version": "0.2.9",
+    "wifi_version": "AWS_Philips_AIR@84",
+    "error_code": 0,
+    "runtime": "2:07:19",
+    "icon": "pap:speed_1",
+    "friendly_name": "Workshop",
+    "supported_features": 59
+   }
+  },
+  "light.workshop_display_backlight": {
+   "entity_id": "light.workshop_display_backlight",
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 255,
+    "friendly_name": "Workshop Display backlight",
+    "supported_features": 0
+   }
+  },
+  "number.workshop_temperature": {
+   "entity_id": "number.workshop_temperature",
+   "state": "37",
+   "attributes": {
+    "min": 1,
+    "max": 37,
+    "step": 1,
+    "mode": "slider",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Workshop Temperature"
+   }
+  },
+  "select.workshop_timer": {
+   "entity_id": "select.workshop_timer",
+   "state": "Off",
+   "attributes": {
+    "options": [
+     "Off",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h",
+     "9h",
+     "10h",
+     "11h",
+     "12h"
+    ],
+    "friendly_name": "Workshop Timer"
+   }
+  },
+  "sensor.workshop_temperature": {
+   "entity_id": "sensor.workshop_temperature",
+   "state": "22.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "icon": "mdi:thermometer",
+    "friendly_name": "Workshop Temperature"
+   }
+  },
+  "sensor.workshop_rssi": {
+   "entity_id": "sensor.workshop_rssi",
+   "state": "-41",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength",
+    "icon": "mdi:wifi-strength-3",
+    "friendly_name": "Workshop RSSI"
+   }
+  },
+  "switch.workshop_beep": {
+   "entity_id": "switch.workshop_beep",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Workshop Beep"
+   }
+  }
+ }
+}

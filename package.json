@@ -22,7 +22,8 @@
     "check": "npm run typecheck && npm run lint && npm run coverage && npm run build",
     "demo": "node scripts/guard.mjs && vite --host 0.0.0.0 --port 5173 --strictPort",
     "ha:onboard": "node scripts/guard.mjs && node scripts/ha-onboard.mjs",
-    "sim": "node scripts/guard.mjs && node scripts/sim.mjs"
+    "sim": "node scripts/guard.mjs && node scripts/sim.mjs",
+    "ha:snapshot": "node scripts/guard.mjs && node scripts/ha-snapshot.mjs"
   },
   "dependencies": {
     "lit": "^3.3.3"

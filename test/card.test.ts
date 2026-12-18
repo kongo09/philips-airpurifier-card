@@ -1,23 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { CARD_TYPE, PhilipsAirpurifierCard } from "../src/philips-airpurifier-card";
-import type { HassEntity, HomeAssistant } from "../src/types";
+import type { HomeAssistant } from "../src/types";
+import { DEVICES, makeHass } from "./fixtures";
 
-function hassWith(states: HassEntity[]): HomeAssistant {
-  return {
-    states: Object.fromEntries(states.map((s) => [s.entity_id, s])),
-    entities: {},
-    devices: {},
-    formatEntityState: (s) => s.state,
-  };
-}
-
-const fan = (state: string): HassEntity => ({
-  entity_id: "fan.bedroom",
-  state,
-  attributes: { friendly_name: "Bedroom" },
-});
-
-async function mount(hass: HomeAssistant, entity = "fan.bedroom") {
+async function mount(hass: HomeAssistant, entity: string = DEVICES.ac2729) {
   const card = new PhilipsAirpurifierCard();
   card.setConfig({ type: `custom:${CARD_TYPE}`, entity });
   card.hass = hass;
@@ -48,34 +34,41 @@ describe("placeholder card", () => {
     }).toThrow();
   });
 
-  it("renders nothing without a config", async () => {
+  it("renders nothing without config or hass", async () => {
     const card = new PhilipsAirpurifierCard();
     document.body.append(card);
     await card.updateComplete;
     expect(card.shadowRoot?.querySelector("ha-card")).toBeNull();
   });
 
-  it("shows name and state, and a dash for a missing entity", async () => {
-    expect(text(await mount(hassWith([fan("on")])))).toContain("Bedroom");
-    expect(text(await mount(hassWith([]), "fan.gone"))).toContain("fan.gone –");
+  it("prints the view", async () => {
+    expect(text(await mount(makeHass()))).toContain("Bedroom | on | purifier | fair");
+    expect(text(await mount(makeHass(), "fan.gone"))).toContain("fan.gone | missing");
   });
 
-  it("prefers the configured name", async () => {
-    const card = await mount(hassWith([fan("on")]));
-    card.setConfig({ type: `custom:${CARD_TYPE}`, entity: "fan.bedroom", name: "Sleep" });
+  it("renders again only when one of its entities or the registries change", async () => {
+    const card = await mount(makeHass());
+    const render = vi.spyOn(card as unknown as { render: () => unknown }, "render");
+    // As Home Assistant does: a new hass with new objects only for what changed.
+    const change = (id: string, state: string): HomeAssistant => {
+      const current = card.hass;
+      const old = current?.states[id];
+      if (!current || !old) throw new Error("fixture");
+      return { ...current, states: { ...current.states, [id]: { ...old, state } } };
+    };
+    card.hass = change("fan.study", "off");
     await card.updateComplete;
-    expect(text(card)).toContain("Sleep");
-  });
-
-  it("renders again only when its own entity changes", async () => {
-    const card = await mount(hassWith([fan("on")]));
-    const other: HassEntity = { entity_id: "light.x", state: "on", attributes: {} };
-    card.hass = hassWith([fan("on"), other]);
+    expect(render).not.toHaveBeenCalled();
+    card.hass = change("sensor.bedroom_pm2_5", "80");
     await card.updateComplete;
-    expect(text(card)).toContain("on");
-    card.hass = hassWith([fan("off")]);
+    expect(render).toHaveBeenCalledTimes(1);
+    expect(text(card)).toContain("primary: pm25 80");
+    card.hass = { ...card.hass, entities: { ...card.hass.entities } };
     await card.updateComplete;
-    expect(text(card)).toContain("off");
+    expect(render).toHaveBeenCalledTimes(2);
+    card.hass = { ...card.hass, language: "de" };
+    await card.updateComplete;
+    expect(render).toHaveBeenCalledTimes(3);
   });
 
   it("has a size for masonry and sections views", () => {

@@ -1,6 +1,6 @@
 # Implementation plan: philips-airpurifier-card
 
-Status: agreed on 2026-12-18; phase 1 done.
+Status: agreed on 2026-12-18; phases 1 and 2 done.
 Product spec: [philips-airpurifier-card-spec.md](philips-airpurifier-card-spec.md).
 Repository: `kongo09/philips-airpurifier-card` (owner `kongo09`), element
 `custom:philips-airpurifier-card`. The README carries an "unofficial, not affiliated with
@@ -236,6 +236,47 @@ Pure modules with table-driven tests:
 
 Done when: acceptance criteria 2, 3 and 4 pass as unit tests, and the view object printed
 by a placeholder card is right for all nine test devices.
+
+**Done on 2026-12-18.** 121 tests; coverage 99.7 % statements, 97.6 % branches, 100 %
+functions and lines.
+
+- **Test data.** `npm run ha:snapshot` writes `test/fixtures/ha-snapshot.json` from the test
+  Home Assistant: registries and states of the nine devices, in the shape the frontend
+  gives a card. `test/fixtures.ts` builds `hass` from it. Unit tests therefore run on what
+  the real integration produces, not on hand-made entities.
+- **Modules:** `src/discovery.ts` (roles by translation key, device kind), `src/level.ts`
+  (levels, PM2.5 scales, ring level), `src/readings.ts` (primary and secondary rows),
+  `src/maintenance.ts` (icon states), `src/model.ts` (one view object for the element,
+  and the entities it watches).
+- **Checked in the test Home Assistant:** the placeholder card prints its view; all nine
+  match the unit tests. Live through `npm run sim`: PM2.5 80 turned the AC2729's ring to
+  very poor, switching the AC2889's preferred index to PM2.5 moved PM2.5 to the middle,
+  and the AC0850 switched off kept its readings with the "off" ring. The two reference
+  devices give exactly the readings and icons of the reference screenshots.
+- **The card renders again only when one of its entities changes** (every role found, the
+  main entity, extra rows), or the registries or the language do.
+
+Decisions taken in this phase, beyond or against the spec:
+
+- **Target rows only by kind.** Spec 3.4 adds the target humidity for every humidifier.
+  That would give the owner's AC2729 a fourth row the reference screenshot does not have.
+  A heater shows its target temperature and a humidifier-only device its target humidity;
+  a purifier with a humidifier does not.
+- **A chosen ring index without a value falls back to the worst level** (`ring_source` set
+  to an index the device lacks, or "preferred" without a preferred index), instead of a
+  neutral ring.
+- **`primary` naming an index the device lacks** behaves as `auto`.
+- **Index values show the sensor's raw number**, gas as "L1" to "L4". Everything else goes
+  through Home Assistant's formatting, so temperatures show its display precision
+  ("24.0 °C", where the old setup showed "24 °C"); users change that per entity in Home
+  Assistant.
+- **Icons:** those of the old setup (pre-filter `mdi:air-filter`, HEPA
+  `pap:filter_replacement`, carbon `mdi:image-filter-none`, water `pap:water_refill`, wick
+  `pap:prefilter_wick_cleaning`); NanoProtect `pap:nanoprotect_filter`, a pre-filter in
+  percent (NanoProtect pre-filter) `pap:prefilter_cleaning`. Each has a Material Design
+  fallback for criterion 8.
+- **Older versions of the integration** wrote the preferred index as "IAI" and "PM2.5";
+  both are understood.
 
 ### Phase 3: Card
 
