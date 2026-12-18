@@ -9,7 +9,7 @@ It works with every device of the
 [Philips AirPurifier integration](https://github.com/kongo09/philips-airpurifier-coap):
 air purifiers, purifiers with a humidifier, humidifiers, heaters and fans.
 
-![Six cards: clean air, poor air with a filter and the water due, a simple purifier, a heater, a humidifier, and a purifier that is switched off](https://raw.githubusercontent.com/kongo09/philips-airpurifier-card/main/docs/images/states-light.png)
+![Six cards: clean air, poor air with a filter and the water due, a simple purifier, a heater, a humidifier, and a purifier that is switched off but still measuring](https://raw.githubusercontent.com/kongo09/philips-airpurifier-card/main/docs/images/states-light.png)
 
 **[Try the live demo](https://kongo09.github.io/philips-airpurifier-card/)** in your
 browser. No device is needed.
@@ -29,8 +29,11 @@ This is an unofficial project. It is not affiliated with or endorsed by Philips 
 | Orange                   | A heater that is heating                                                |
 | Blue-green               | A humidifier that is humidifying                                        |
 | Your theme's main colour | A device without an air quality sensor, or a heater that is not heating |
-| Grey, without glow       | The device is off. The last readings stay.                              |
+| Grey, without glow       | A device without an air quality sensor is off.                          |
 | Pale, "Unavailable"      | Home Assistant cannot reach the device.                                 |
+
+A purifier that is switched off keeps measuring, so its ring keeps the colour of the air
+quality and its readings stay.
 
 The colour follows the rule of the light on the device: it is the **worst** of the indexes
 the device measures (PM2.5, allergens and gas), not only the one it shows as a number. With
@@ -256,20 +259,20 @@ In YAML, `fan`, `humidifier` and `climate` can be set the same way.
 
 The card takes its colours from these variables, which a theme can set:
 
-| Variable                 | What it colours                                  | If it is not set                 |
-| ------------------------ | ------------------------------------------------ | -------------------------------- |
-| `--pap-ring-good`        | The ring at good air                             | `#0000ff`                        |
-| `--pap-ring-fair`        | The ring at fair air                             | `#6666ff`                        |
-| `--pap-ring-poor`        | The ring at poor air                             | `#ff00ff`                        |
-| `--pap-ring-very-poor`   | The ring at very poor air                        | `#ff0000`                        |
-| `--pap-ring-heating`     | The ring of a heater that is heating             | `#ff6f22`                        |
-| `--pap-ring-humidifying` | The ring of a humidifier that is humidifying     | `#26c6da`                        |
-| `--pap-ring-neutral`     | The ring without air quality                     | The theme's primary colour       |
-| `--pap-ring-off`         | The ring of a device that is off                 | The theme's disabled colour      |
-| `--pap-ring-glow`        | The size of the glow, for example `0px` for none | A size that scales with the card |
-| `--pap-ok-color`         | Filter and water icons that are fine             | `#006400`                        |
-| `--pap-warning-color`    | Icons that are due soon                          | `#ff8c00`                        |
-| `--pap-alert-color`      | Icons that are due now                           | `#8b0000`                        |
+| Variable                 | What it colours                                      | If it is not set                 |
+| ------------------------ | ---------------------------------------------------- | -------------------------------- |
+| `--pap-ring-good`        | The ring at good air                                 | `#0000ff`                        |
+| `--pap-ring-fair`        | The ring at fair air                                 | `#6666ff`                        |
+| `--pap-ring-poor`        | The ring at poor air                                 | `#ff00ff`                        |
+| `--pap-ring-very-poor`   | The ring at very poor air                            | `#ff0000`                        |
+| `--pap-ring-heating`     | The ring of a heater that is heating                 | `#ff6f22`                        |
+| `--pap-ring-humidifying` | The ring of a humidifier that is humidifying         | `#26c6da`                        |
+| `--pap-ring-neutral`     | The ring without air quality                         | The theme's primary colour       |
+| `--pap-ring-off`         | The ring of a device without air quality that is off | The theme's disabled colour      |
+| `--pap-ring-glow`        | The size of the glow, for example `0px` for none     | A size that scales with the card |
+| `--pap-ok-color`         | Filter and water icons that are fine                 | `#006400`                        |
+| `--pap-warning-color`    | Icons that are due soon                              | `#ff8c00`                        |
+| `--pap-alert-color`      | Icons that are due now                               | `#8b0000`                        |
 
 ## Examples
 

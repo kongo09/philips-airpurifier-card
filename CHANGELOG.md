@@ -4,6 +4,12 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
+## Unreleased
+
+- Changed: a purifier that is switched off keeps the colour of the air quality on its
+  ring, with the glow, because it keeps measuring. Until now the ring turned grey. A
+  heater, humidifier or fan without an air quality sensor still turns grey when off.
+
 ## 0.1.1
 
 - Changed: a filter or water icon that is due now no longer carries a small red dot while

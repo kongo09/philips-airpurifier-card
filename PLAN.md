@@ -33,7 +33,7 @@ have changed.
 | Maintenance icons         | Always all the device has, in green, orange, blinking red; thresholds in the editor, separate for filters that report hours and percent. |
 | Icons                     | The `pap:` icons of the integration at runtime; none bundled. The card draws the ring. |
 | Small readings            | Found automatically; each can be hidden, extra sensors can be added.     |
-| Off and unavailable       | Off: grey ring without glow, values stay. Unavailable: low contrast and the word. |
+| Off and unavailable       | Off: grey ring without glow, values stay. Unavailable: low contrast and the word. Changed after 0.1.1, on the owner's dashboard: a device that is off still measures, so the ring keeps the air quality colour and glow; only a device without air quality turns grey. |
 | Test entities             | The real integration in the test Home Assistant, fed with status data.   |
 | Devices                   | Every device of the integration: purifiers, purifier-humidifiers, heaters, fans, humidifiers. |
 

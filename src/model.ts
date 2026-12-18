@@ -198,8 +198,13 @@ export function buildView(hass: HomeAssistant, config: PhilipsAirpurifierCardCon
     preferred,
     pm25Thresholds(config.pm25_scale, config.pm25_thresholds),
   );
-  const tone: Tone =
-    status === "off" ? "off" : ring ? LEVEL_TONES[ring.level] : functionTone(hass, d);
+  // A device that is off still measures, so the ring keeps the air quality
+  // (owner's decision); without it, an off device has a grey ring.
+  const tone: Tone = ring
+    ? LEVEL_TONES[ring.level]
+    : status === "off"
+      ? "off"
+      : functionTone(hass, d);
 
   const primary = primaryReading(hass, config, d);
   const secondary = secondaryReadings(hass, config, d, primary).map((r) => readingView(hass, r));

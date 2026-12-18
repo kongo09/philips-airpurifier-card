@@ -210,7 +210,7 @@ export class PhilipsAirpurifierCard extends LitElement {
   private _renderRingButton(view: CardView): TemplateResult | typeof nothing {
     if (view.status === "empty") return nothing;
     const parts = [this._t("ring.label", { name: view.name, state: this._stateText(view) })];
-    if (view.level && view.status === "on") {
+    if (view.level) {
       parts.push(
         this._t("ring.air_quality", { level: this._t(`level.${String(view.level)}` as StringKey) }),
       );

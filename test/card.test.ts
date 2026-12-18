@@ -131,11 +131,21 @@ describe("rendering", () => {
     expect(labels.some((label) => label?.startsWith("Humidity: "))).toBe(true);
   });
 
-  it("dims the ring when off and keeps the values", async () => {
+  it("keeps the air quality ring and the values when off", async () => {
     const card = await mount(makeHass({ [DEVICES.ac2729]: "off" }));
-    expect(one(card, ".box").dataset.tone).toBe("off");
-    expect(one(card, ".ring-button").getAttribute("aria-label")).toBe("Bedroom, off");
+    expect(one(card, ".box").dataset.tone).toBe("fair");
+    expect(one(card, ".ring-button").getAttribute("aria-label")).toBe(
+      "Bedroom, off, air quality Fair",
+    );
     expect(one(card, ".primary .value").textContent).toBe("18");
+  });
+
+  it("dims the ring of a heater that is off", async () => {
+    const card = await mount(makeHass({ [DEVICES.cx5120]: "off" }), {
+      entity: DEVICES.cx5120,
+    });
+    expect(one(card, ".box").dataset.tone).toBe("off");
+    expect(one(card, ".ring-button").getAttribute("aria-label")).toBe("Workshop, off");
   });
 
   it("shows the word when the device is unavailable", async () => {

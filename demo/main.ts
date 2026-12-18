@@ -68,7 +68,7 @@ const SECTIONS: Section[] = [
       { label: "Heater", config: { entity: DEVICES.cx5120, show_name: true } },
       { label: "Humidifier", config: { entity: DEVICES.hu1509, show_name: true } },
       {
-        label: "Off",
+        label: "Off, still measuring",
         config: { show_name: true },
         changes: {
           [DEVICES.ac2729]: "off",

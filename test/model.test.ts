@@ -177,10 +177,31 @@ describe("acceptance criterion 2: the ring colour", () => {
     expect(view.primary?.value).toBe("–");
   });
 
-  it("is grey when the device is off, with the readings kept", () => {
+  it("keeps the air quality colour when the device is off, as it still measures", () => {
     const view = buildView(makeHass({ "fan.bedroom": "off" }), config(DEVICES.ac2729));
-    expect(seen(view)).toMatchObject({ status: "off", tone: "off", primary: "pm25 18" });
+    expect(seen(view)).toMatchObject({ status: "off", tone: "fair", primary: "pm25 18" });
+    expect(view.level).toBe(2);
     expect(view.secondary).toHaveLength(3);
+  });
+
+  it("is grey when a device without air quality is off", () => {
+    const hass = makeHass({
+      "climate.workshop": "off",
+      "humidifier.guestroom": "off",
+      "fan.hallway": "off",
+    });
+    for (const entity of [DEVICES.cx5120, DEVICES.hu1509, DEVICES.cx3550]) {
+      expect(buildView(hass, config(entity)).tone).toBe("off");
+    }
+  });
+
+  it("is grey when off and no index has a value", () => {
+    const hass = makeHass({
+      "fan.bedroom": "off",
+      "sensor.bedroom_pm2_5": "unavailable",
+      "sensor.bedroom_indoor_allergen_index": "unavailable",
+    });
+    expect(buildView(hass, config(DEVICES.ac2729)).tone).toBe("off");
   });
 
   it("follows the function of heater and humidifier when idle", () => {
