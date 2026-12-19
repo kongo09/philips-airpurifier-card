@@ -262,8 +262,8 @@ The card takes its colours from these variables, which a theme can set:
 | Variable                 | What it colours                                      | If it is not set                 |
 | ------------------------ | ---------------------------------------------------- | -------------------------------- |
 | `--pap-ring-good`        | The ring at good air                                 | `#0000ff`                        |
-| `--pap-ring-fair`        | The ring at fair air                                 | `#6666ff`                        |
-| `--pap-ring-poor`        | The ring at poor air                                 | `#ff00ff`                        |
+| `--pap-ring-fair`        | The ring at fair air                                 | `#b000ff`                        |
+| `--pap-ring-poor`        | The ring at poor air                                 | `#ff0080`                        |
 | `--pap-ring-very-poor`   | The ring at very poor air                            | `#ff0000`                        |
 | `--pap-ring-heating`     | The ring of a heater that is heating                 | `#ff6f22`                        |
 | `--pap-ring-humidifying` | The ring of a humidifier that is humidifying         | `#26c6da`                        |

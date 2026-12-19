@@ -29,4 +29,13 @@ describe("styles", () => {
     expect(occurrences(reduced, ALERT_MARK)).toBe(1);
     expect(occurrences(css, ALERT_MARK)).toBe(1);
   });
+
+  it("colours the air quality levels as the device's light does", () => {
+    // Blue, blue-violet, red-purple, red (spec 3.2); fair was a pale
+    // periwinkle before, which looked nothing like the device.
+    expect(css).toContain("--_good: var(--pap-ring-good, #0000ff)");
+    expect(css).toContain("--_fair: var(--pap-ring-fair, #b000ff)");
+    expect(css).toContain("--_poor: var(--pap-ring-poor, #ff0080)");
+    expect(css).toContain("--_very-poor: var(--pap-ring-very-poor, #ff0000)");
+  });
 });
