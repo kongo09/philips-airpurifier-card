@@ -4,7 +4,7 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
-## Unreleased
+## 0.1.5
 
 - Fixed: the large reading is centred on the ring. A one-digit value used to sit to the
   left of the middle, a three-digit one to the right. The rows below it are centred as
