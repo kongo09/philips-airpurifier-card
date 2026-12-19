@@ -4,6 +4,15 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
+## 0.1.4
+
+- Changed: the ring's colours for fair, poor and very poor air now follow photos of the
+  light on an AC2729 at each of these levels: a blue-violet (`#8f4dff`), a violet
+  (`#cc33ff`) and a slightly pink red (`#ff0048`). The colours of 0.1.3 came from a single
+  photo of another model and were too pink. Models light their ring a little differently;
+  the variables `--pap-ring-fair`, `--pap-ring-poor` and `--pap-ring-very-poor` adjust
+  the colours to yours.
+
 ## 0.1.3
 
 - Changed: the ring's colours for fair and poor air are closer to the light on the device.

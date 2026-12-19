@@ -11,16 +11,17 @@ import { css } from "lit";
 //   --pap-ring-glow        size of the glow
 //   --pap-ok-color, --pap-warning-color, --pap-alert-color   maintenance icons
 //
-// The four air quality colours follow the device's light, as Philips names them:
-// blue, blue-violet, red-purple, red, in roughly even steps of hue. Fair is
-// measured from a photo of an AC2889 (spec 3.2).
+// The four air quality colours follow the device's light: the hues measured
+// from photos of an AC2729 (fair 250°, poor 276°, very poor 343°), made more
+// saturated so the ring stands out on light and dark cards. Models differ; an
+// AC2889 lights fair pinker. One palette for all models (spec 3.2).
 export const cardStyles = css`
   :host {
     display: block;
     --_good: var(--pap-ring-good, #0000ff);
-    --_fair: var(--pap-ring-fair, #b000ff);
-    --_poor: var(--pap-ring-poor, #ff0080);
-    --_very-poor: var(--pap-ring-very-poor, #ff0000);
+    --_fair: var(--pap-ring-fair, #8f4dff);
+    --_poor: var(--pap-ring-poor, #cc33ff);
+    --_very-poor: var(--pap-ring-very-poor, #ff0048);
     --_neutral: var(--pap-ring-neutral, var(--primary-color, #03a9f4));
     --_heating: var(--pap-ring-heating, #ff6f22);
     --_humidifying: var(--pap-ring-humidifying, #26c6da);

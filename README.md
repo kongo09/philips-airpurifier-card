@@ -23,8 +23,8 @@ This is an unofficial project. It is not affiliated with or endorsed by Philips 
 | Ring                     | Meaning                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
 | Blue                     | Good air                                                                |
-| Blue-purple              | Fair                                                                    |
-| Purple-red               | Poor                                                                    |
+| Blue-violet              | Fair                                                                    |
+| Violet                   | Poor                                                                    |
 | Red                      | Very poor                                                               |
 | Orange                   | A heater that is heating                                                |
 | Blue-green               | A humidifier that is humidifying                                        |
@@ -37,9 +37,9 @@ quality and its readings stay.
 
 The colour follows the rule of the light on the device: it is the **worst** of the indexes
 the device measures (PM2.5, allergens and gas), not only the one it shows as a number. With
-PM2.5 at 11 and the allergen index at 4, the ring is blue-purple, as on the device.
+PM2.5 at 11 and the allergen index at 4, the ring is blue-violet, as on the device.
 
-| Index                   | Blue     | Blue-purple | Purple-red | Red       |
+| Index                   | Blue     | Blue-violet | Violet     | Red       |
 | ----------------------- | -------- | ----------- | ---------- | --------- |
 | Indoor allergen index   | 1 to 3   | 4 to 6      | 7 to 9     | 10 to 12  |
 | Gas                     | L1       | L2          | L3         | L4        |
@@ -262,9 +262,9 @@ The card takes its colours from these variables, which a theme can set:
 | Variable                 | What it colours                                      | If it is not set                 |
 | ------------------------ | ---------------------------------------------------- | -------------------------------- |
 | `--pap-ring-good`        | The ring at good air                                 | `#0000ff`                        |
-| `--pap-ring-fair`        | The ring at fair air                                 | `#b000ff`                        |
-| `--pap-ring-poor`        | The ring at poor air                                 | `#ff0080`                        |
-| `--pap-ring-very-poor`   | The ring at very poor air                            | `#ff0000`                        |
+| `--pap-ring-fair`        | The ring at fair air                                 | `#8f4dff`                        |
+| `--pap-ring-poor`        | The ring at poor air                                 | `#cc33ff`                        |
+| `--pap-ring-very-poor`   | The ring at very poor air                            | `#ff0048`                        |
 | `--pap-ring-heating`     | The ring of a heater that is heating                 | `#ff6f22`                        |
 | `--pap-ring-humidifying` | The ring of a humidifier that is humidifying         | `#26c6da`                        |
 | `--pap-ring-neutral`     | The ring without air quality                         | The theme's primary colour       |
