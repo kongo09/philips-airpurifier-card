@@ -211,13 +211,14 @@ export const cardStyles = css`
     }
   }
 
-  /* Primary reading: icon box ends 9.5cqw left of the middle, the value starts
-     5.4cqw right of it; centred 2.2cqw above the middle. */
+  /* Primary reading: icon and value 15.1cqw apart, centred together on the
+     ring (spec 2.3), 2.2cqw above the middle. With a two-digit value this is
+     where the old cards had it; fewer or more digits stay centred. */
   .primary {
     position: absolute;
-    left: 29.8cqw;
+    left: 50%;
     top: 47.8cqw;
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     gap: 15.1cqw;
@@ -230,17 +231,15 @@ export const cardStyles = css`
     white-space: nowrap;
   }
   .primary.wide {
-    left: 50%;
-    transform: translate(-50%, -50%);
     gap: 3cqw;
   }
 
   /* Reading rows: from 12.1cqw below the middle, 8.25cqw apart, fewer apart
-     when there are many. Icon centred 8.4cqw left of the middle, value
-     centred 5.3cqw right of it. */
+     when there are many. Icon and value centred 6.95cqw either side of the
+     middle: left + 6.2cqw / 2 and left + 6.2cqw + 21.6cqw / 2. */
   .rows {
     position: absolute;
-    left: 38.5cqw;
+    left: 39.95cqw;
     --_row: min(8.25cqw, calc(26cqw / var(--rows, 1)));
     top: calc(62.1cqw - var(--_row) / 2);
     display: flex;

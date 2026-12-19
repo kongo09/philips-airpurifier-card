@@ -30,6 +30,25 @@ describe("styles", () => {
     expect(occurrences(css, ALERT_MARK)).toBe(1);
   });
 
+  it("centres the large reading on the ring whatever the width of its value", () => {
+    // Anchored on the left, a one-digit value left the reading off-centre.
+    const primary = blockAfter(css, ".primary {");
+    expect(primary).toContain("left: 50%");
+    expect(primary).toContain("transform: translate(-50%, -50%)");
+  });
+
+  it("puts the rows' icons and values the same distance from the middle", () => {
+    const left = Number(/left: ([\d.]+)cqw/.exec(blockAfter(css, ".rows {"))?.[1]);
+    const columns = /grid-template-columns: ([\d.]+)cqw ([\d.]+)cqw/.exec(
+      blockAfter(css, ".rows button {"),
+    );
+    const icon = Number(columns?.[1]);
+    const value = Number(columns?.[2]);
+    const iconCentre = left + icon / 2;
+    const valueCentre = left + icon + value / 2;
+    expect((iconCentre + valueCentre) / 2).toBeCloseTo(50, 2);
+  });
+
   it("colours the air quality levels as the device's light does", () => {
     // Blue, lavender-violet, violet, pink-red: the hues photographed on an
     // AC2729 (spec 3.2).
