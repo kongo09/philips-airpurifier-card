@@ -29,7 +29,7 @@ have changed.
 | ------------------------- | ------------------------------------------------------------------------ |
 | Repository                | `kongo09/philips-airpurifier-card`.                                      |
 | Interaction               | Version 1: a tap on a sensor (reading or maintenance icon) opens that sensor's details dialog; a tap on the ring opens the dialog of the main entity. Nothing else; further gestures come later, option names are reserved. |
-| Ring colour               | Philips' real rule per index. Found: the light is the worst level of PM2.5, IAI and gas, and the PM2.5 thresholds differ by market (spec 2.2). Changed after 0.1.2, on the owner's photo of an AC2889: fair and poor take the device's blue-violet and red-purple (spec 3.2). |
+| Ring colour               | Philips' real rule per index. Found: the light is the worst level of PM2.5, IAI and gas, and the PM2.5 thresholds differ by market (spec 2.2). Changed after 0.1.2: one palette for all models, from photos of an AC2729 at fair, poor and very poor air (0.1.4, spec 3.2); colours per model not taken. |
 | Maintenance icons         | Always all the device has, in green, orange, blinking red; thresholds in the editor, separate for filters that report hours and percent. |
 | Icons                     | The `pap:` icons of the integration at runtime; none bundled. The card draws the ring. |
 | Small readings            | Found automatically; each can be hidden, extra sensors can be added.     |
@@ -608,6 +608,12 @@ Findings so far:
   `#b000ff` (281°) and poor `#ff0080` (330°), so the levels step evenly from blue (240°)
   to red. Only fair is measured; poor and very poor wait for a sighting on a device. The
   owner has never seen the colour cycle the manuals describe at switch-on.
+- 2026-12-19, later: photos of the owner's AC2729 at PM2.5 14 and 20 (fair, 247° and
+  252°), 39 (poor, 276°) and 113 (very poor, 343°). They fit the standard PM2.5 scale and
+  show that the 0.1.3 colours were too pink for this model; the AC2889's fair (293°) is a
+  different LED, not a camera error. The owner chose one shared palette over colours per
+  model: fair `#8f4dff` (262°), poor `#cc33ff` (285°), very poor `#ff0048` (343°), released
+  as 0.1.4. Still open: a photo at good air, and the AC2889's other levels.
 
 Done when: the owner's dashboard runs on the new card only.
 

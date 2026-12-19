@@ -152,13 +152,16 @@ A purifier that is off keeps its air quality colour (owner's decision, 2026-12-1
 seeing the grey ring on the dashboard): the device keeps measuring, and the old cards kept
 the colour as well.
 
-Default colours, all replaceable through CSS variables: good `#0000ff`, fair `#b000ff`,
-poor `#ff0080`, very poor `#ff0000`. They follow the names Philips gives the light: blue,
-blue-violet, red-purple, red. Changed after 0.1.2 (owner's decision, 2026-12-19): the
-colours of the old cards (fair `#6666ff`, poor `#ff00ff`) looked unlike the device. Fair
-is measured from a photo of an AC2889 at fair air (hue about 290°, set a little bluer
-because cameras push violet towards pink); poor is chosen to step evenly towards red, not
-measured. To be checked again on the devices.
+Default colours, all replaceable through CSS variables: good `#0000ff`, fair `#8f4dff`,
+poor `#cc33ff`, very poor `#ff0048`. One palette for every model (owner's decision,
+2026-12-19), taken from photos of an AC2729 at fair (hue about 250°), poor (276°) and very
+poor (343°) air, more saturated than the photos so the ring stands out on light and dark
+cards. Good is not measured. Models differ: an AC2889 lights fair at about 293°. Colours
+per model were considered and not taken; the variables adjust the colours instead.
+
+History: the old cards' colours (fair `#6666ff`, poor `#ff00ff`) looked unlike an AC2889;
+0.1.3 took fair from one photo of it (`#b000ff`) and set poor `#ff0080`, which was too
+pink for the AC2729 on every level.
 
 ### 3.3 Air quality level
 
