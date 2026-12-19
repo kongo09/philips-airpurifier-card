@@ -618,6 +618,10 @@ Findings so far:
   on the AC2729 at PM2.5 8 and 220° on the AC2889, not the card's `#0000ff` (240°). Good
   became `#1a5cff` (223°), applied under the owner's palette decision. Still open: the
   AC2889 at poor and very poor air.
+- 2026-12-19, 0.1.6: the owner found `#1a5cff` pale; it has a little white mixed in.
+  Good became `#0055ff`, the AC2889's 220° at full saturation, with a contrast of 3.0:1
+  on a dark card. The README's editor image, out of date since 0.1.3, was retaken with
+  the other two.
 
 Done when: the owner's dashboard runs on the new card only.
 

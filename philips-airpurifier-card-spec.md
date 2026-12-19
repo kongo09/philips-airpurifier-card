@@ -152,13 +152,14 @@ A purifier that is off keeps its air quality colour (owner's decision, 2026-12-1
 seeing the grey ring on the dashboard): the device keeps measuring, and the old cards kept
 the colour as well.
 
-Default colours, all replaceable through CSS variables: good `#1a5cff`, fair `#8f4dff`,
+Default colours, all replaceable through CSS variables: good `#0055ff`, fair `#8f4dff`,
 poor `#cc33ff`, very poor `#ff0048`. One palette for every model (owner's decision,
 2026-12-19), taken from photos of an AC2729 at good (hue about 213°), fair (250°), poor
 (276°) and very poor (343°) air, more saturated than the photos so the ring stands out on
 light and dark cards. Models differ: an AC2889 lights good at about 220° and fair at about
 293°. Colours per model were considered and not taken; the variables adjust the colours
-instead.
+instead. Good is the AC2889's hue at full saturation (owner's decision, 2026-12-19, after
+`#1a5cff` in 0.1.5 looked pale).
 
 History: the old cards' colours (fair `#6666ff`, poor `#ff00ff`) looked unlike an AC2889;
 0.1.3 took fair from one photo of it (`#b000ff`) and set poor `#ff0080`, which was too
