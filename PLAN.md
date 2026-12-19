@@ -614,6 +614,10 @@ Findings so far:
   different LED, not a camera error. The owner chose one shared palette over colours per
   model: fair `#8f4dff` (262°), poor `#cc33ff` (285°), very poor `#ff0048` (343°), released
   as 0.1.4. Still open: a photo at good air, and the AC2889's other levels.
+- 2026-12-19, later still: photos of both devices in clean air show an azure blue, 213°
+  on the AC2729 at PM2.5 8 and 220° on the AC2889, not the card's `#0000ff` (240°). Good
+  became `#1a5cff` (223°), applied under the owner's palette decision. Still open: the
+  AC2889 at poor and very poor air.
 
 Done when: the owner's dashboard runs on the new card only.
 
