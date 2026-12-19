@@ -1,6 +1,6 @@
 {
   "name": "philips-airpurifier-card",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Air purifier card for Philips air purifiers, humidifiers, heaters and fans in Home Assistant. Unofficial, not affiliated with Philips.",
   "license": "MIT",
   "private": true,
