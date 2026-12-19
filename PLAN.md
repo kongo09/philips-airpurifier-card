@@ -29,7 +29,7 @@ have changed.
 | ------------------------- | ------------------------------------------------------------------------ |
 | Repository                | `kongo09/philips-airpurifier-card`.                                      |
 | Interaction               | Version 1: a tap on a sensor (reading or maintenance icon) opens that sensor's details dialog; a tap on the ring opens the dialog of the main entity. Nothing else; further gestures come later, option names are reserved. |
-| Ring colour               | Philips' real rule per index. Found: the light is the worst level of PM2.5, IAI and gas, and the PM2.5 thresholds differ by market (spec 2.2). |
+| Ring colour               | Philips' real rule per index. Found: the light is the worst level of PM2.5, IAI and gas, and the PM2.5 thresholds differ by market (spec 2.2). Changed after 0.1.2, on the owner's photo of an AC2889: fair and poor take the device's blue-violet and red-purple (spec 3.2). |
 | Maintenance icons         | Always all the device has, in green, orange, blinking red; thresholds in the editor, separate for filters that report hours and percent. |
 | Icons                     | The `pap:` icons of the integration at runtime; none bundled. The card draws the ring. |
 | Small readings            | Found automatically; each can be hidden, extra sensors can be added.     |
@@ -598,6 +598,16 @@ Prepared before that:
 Swap the button-cards for the new card on the owner's dashboard, device by device, then
 remove the templates `ac_state`, `ac_readings`, `ac_notifications` and the icon set used
 for the ring. Findings from real use go back into the card.
+
+Findings so far:
+
+- 2026-12-18: a purifier that is off turned grey; it keeps measuring, so its ring keeps
+  the air quality colour (0.1.2).
+- 2026-12-19: next to an AC2889 at fair air, the card's pale blue `#6666ff` looked wrong.
+  The lit ring in the owner's photo averages `#e844fc`, a hue of about 293°. Fair became
+  `#b000ff` (281°) and poor `#ff0080` (330°), so the levels step evenly from blue (240°)
+  to red. Only fair is measured; poor and very poor wait for a sighting on a device. The
+  owner has never seen the colour cycle the manuals describe at switch-on.
 
 Done when: the owner's dashboard runs on the new card only.
 
