@@ -4,6 +4,12 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
+## 0.1.6
+
+- Changed: the ring's blue for good air is a fully saturated azure (`#0055ff`, before
+  `#1a5cff`). The 0.1.5 blue had a little white mixed in and looked pale next to the
+  device.
+
 ## 0.1.5
 
 - Fixed: the large reading is centred on the ring. A one-digit value used to sit to the

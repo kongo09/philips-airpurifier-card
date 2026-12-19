@@ -261,7 +261,7 @@ The card takes its colours from these variables, which a theme can set:
 
 | Variable                 | What it colours                                      | If it is not set                 |
 | ------------------------ | ---------------------------------------------------- | -------------------------------- |
-| `--pap-ring-good`        | The ring at good air                                 | `#1a5cff`                        |
+| `--pap-ring-good`        | The ring at good air                                 | `#0055ff`                        |
 | `--pap-ring-fair`        | The ring at fair air                                 | `#8f4dff`                        |
 | `--pap-ring-poor`        | The ring at poor air                                 | `#cc33ff`                        |
 | `--pap-ring-very-poor`   | The ring at very poor air                            | `#ff0048`                        |
