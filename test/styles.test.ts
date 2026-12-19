@@ -50,9 +50,9 @@ describe("styles", () => {
   });
 
   it("colours the air quality levels as the device's light does", () => {
-    // Blue, lavender-violet, violet, pink-red: the hues photographed on an
-    // AC2729 (spec 3.2).
-    expect(css).toContain("--_good: var(--pap-ring-good, #0000ff)");
+    // Azure blue, lavender-violet, violet, pink-red: the hues photographed on
+    // an AC2729 and an AC2889 (spec 3.2).
+    expect(css).toContain("--_good: var(--pap-ring-good, #1a5cff)");
     expect(css).toContain("--_fair: var(--pap-ring-fair, #8f4dff)");
     expect(css).toContain("--_poor: var(--pap-ring-poor, #cc33ff)");
     expect(css).toContain("--_very-poor: var(--pap-ring-very-poor, #ff0048)");

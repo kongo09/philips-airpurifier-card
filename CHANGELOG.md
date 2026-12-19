@@ -9,6 +9,9 @@ Assistant shows it when it offers an update.
 - Fixed: the large reading is centred on the ring. A one-digit value used to sit to the
   left of the middle, a three-digit one to the right. The rows below it are centred as
   well; they sat slightly to the left.
+- Changed: the ring's blue for good air is now the lighter azure that both an AC2729 and
+  an AC2889 show in clean air (`#1a5cff` instead of `#0000ff`). With it, all four colours
+  come from photos of the devices.
 
 ## 0.1.4
 

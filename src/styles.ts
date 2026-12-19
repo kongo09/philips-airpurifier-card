@@ -12,13 +12,14 @@ import { css } from "lit";
 //   --pap-ok-color, --pap-warning-color, --pap-alert-color   maintenance icons
 //
 // The four air quality colours follow the device's light: the hues measured
-// from photos of an AC2729 (fair 250°, poor 276°, very poor 343°), made more
-// saturated so the ring stands out on light and dark cards. Models differ; an
-// AC2889 lights fair pinker. One palette for all models (spec 3.2).
+// from photos of an AC2729 (good 213°, fair 250°, poor 276°, very poor 343°;
+// an AC2889 lights good at 220°), made more saturated so the ring stands out
+// on light and dark cards. Models differ; an AC2889 lights fair pinker. One
+// palette for all models (spec 3.2).
 export const cardStyles = css`
   :host {
     display: block;
-    --_good: var(--pap-ring-good, #0000ff);
+    --_good: var(--pap-ring-good, #1a5cff);
     --_fair: var(--pap-ring-fair, #8f4dff);
     --_poor: var(--pap-ring-poor, #cc33ff);
     --_very-poor: var(--pap-ring-very-poor, #ff0048);
