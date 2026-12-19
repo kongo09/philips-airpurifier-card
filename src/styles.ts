@@ -51,9 +51,11 @@ export const cardStyles = css`
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* The square box is as large as the card allows. Where the view gives the
-     card a height (sections, panel), the area takes it; elsewhere (masonry)
-     the area is square and as wide as the card. */
+  /* The square box is as large as the card allows. The area is square and as
+     wide as the card. Where the view gives the card a height (sections,
+     panel), the area shrinks or grows to it; where it does not (masonry, or
+     a section card whose height is "auto"), it stays square. A flex basis of
+     0 would collapse it to nothing there. */
   .area {
     width: 100%;
     aspect-ratio: 1;
@@ -64,9 +66,8 @@ export const cardStyles = css`
   }
   :host([layout="grid"]) .area,
   :host([layout="panel"]) .area {
-    flex: 1 1 0;
+    flex: 1 1 auto;
     min-height: 0;
-    aspect-ratio: auto;
   }
   .box {
     position: relative;
@@ -310,6 +311,8 @@ export const cardStyles = css`
 
   .name {
     display: block;
+    /* Only the ring gives way when the card is short. */
+    flex: none;
     padding: 0 16px 12px;
     text-align: center;
     font-size: 16px;

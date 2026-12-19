@@ -49,6 +49,17 @@ describe("styles", () => {
     expect((iconCentre + valueCentre) / 2).toBeCloseTo(50, 2);
   });
 
+  it("keeps the ring square where a section gives the card no height", () => {
+    // With the height "auto" in a sections view, an area that only fills the
+    // card's height (a flex basis of 0, no aspect ratio) collapsed to nothing.
+    expect(blockAfter(css, ".area {")).toContain("aspect-ratio: 1");
+    const fitted = blockAfter(css, ':host([layout="panel"]) .area {');
+    expect(fitted).toContain("flex: 1 1 auto");
+    expect(fitted).not.toContain("aspect-ratio");
+    // The name keeps its height; only the ring gives way in a short card.
+    expect(blockAfter(css, ".name {")).toContain("flex: none");
+  });
+
   it("colours the air quality levels as the device's light does", () => {
     // Azure blue, lavender-violet, violet, pink-red: the hues photographed on
     // an AC2729 and an AC2889 (spec 3.2).

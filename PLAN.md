@@ -622,6 +622,11 @@ Findings so far:
   Good became `#0055ff`, the AC2889's 220° at full saturation, with a contrast of 3.0:1
   on a dark card. The README's editor image, out of date since 0.1.3, was retaken with
   the other two.
+- 2026-12-19: in a sections view a card with the height "auto" disappeared. The ring area
+  only filled the height the grid gave it (flex basis 0, no aspect ratio), and "auto"
+  gives none. The area is now square from its width and shrinks or grows to a given
+  height; the name below it keeps its height. The Sizes view of the test dashboard has
+  cards with "auto" heights.
 
 Done when: the owner's dashboard runs on the new card only.
 

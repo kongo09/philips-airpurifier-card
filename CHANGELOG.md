@@ -4,6 +4,11 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
+## Unreleased
+
+- Fixed: in a sections view, a card whose height is set to "auto" in the layout editor
+  disappeared. It now takes the height of a square ring, as in a masonry view.
+
 ## 0.1.6
 
 - Changed: the ring's blue for good air is a fully saturated azure (`#0055ff`, before

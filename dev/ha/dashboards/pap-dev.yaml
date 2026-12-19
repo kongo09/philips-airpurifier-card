@@ -139,6 +139,22 @@ views:
             grid_options: { columns: 12, rows: 4 }
           - type: custom:philips-airpurifier-card
             entity: fan.does_not_exist
+      # The height set to "auto" in the layout editor: the card takes the
+      # height its ring needs.
+      - type: grid
+        cards:
+          - type: heading
+            heading: 12 × auto, 6 × auto
+          - type: custom:philips-airpurifier-card
+            entity: fan.bedroom
+            show_name: true
+            grid_options: { columns: 12, rows: auto }
+          - type: custom:philips-airpurifier-card
+            entity: fan.study
+            grid_options: { columns: 6, rows: auto }
+          - type: custom:philips-airpurifier-card
+            entity: fan.living_room
+            grid_options: { columns: 6, rows: auto }
   - title: Masonry
     path: masonry
     cards:
