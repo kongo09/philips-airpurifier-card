@@ -4,7 +4,7 @@ What changed in each release, newest first. The same text is on the
 [releases page](https://github.com/kongo09/philips-airpurifier-card/releases), where Home
 Assistant shows it when it offers an update.
 
-## Unreleased
+## 0.1.3
 
 - Changed: the ring's colours for fair and poor air are closer to the light on the device.
   Fair is now a strong blue-violet (`#b000ff`) instead of a pale blue (`#6666ff`), and poor
